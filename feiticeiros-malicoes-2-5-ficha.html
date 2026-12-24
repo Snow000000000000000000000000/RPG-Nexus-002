@@ -1,0 +1,3224 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ficha F&amp;M v2.5</title>
+<style>
+:root{--bg:#08090f;--panel:#11131d;--panel2:#1a1d2b;--line:#343247;--text:#f5f3fb;--muted:#aaa6bd;--accent:#8955f5;--accent2:#b69aff;--good:#74d8b0;--danger:#ff7185;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 12% 0%,#29184b 0,transparent 38%),radial-gradient(ellipse at 90% 10%,#211c4a 0,transparent 34%),#08090f;color:var(--text);font:15px/1.45 Inter,system-ui,Segoe UI,Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:22px max(18px,calc((100% - 1200px)/2));border-bottom:1px solid var(--line);background:#0c0d16ed}
+.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--accent2);font-weight:800}h1{margin:3px 0;font-size:clamp(24px,5vw,34px);letter-spacing:.06em}.sub{color:var(--muted);font-size:13px}
+main{max-width:1200px;margin:20px auto;padding:0 16px 60px}
+button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:8px 12px;cursor:pointer;font-weight:650;font:inherit;font-size:12px}button:hover{border-color:var(--accent)}
+.tabs{display:flex;gap:7px;margin-bottom:16px}.tab{font-size:13px}.tab.on{background:var(--accent);color:#08101e;border-color:var(--accent)}
+.rb{background:#292033;border-color:#5a3047;color:#ffdce4;padding:6px 10px;font-size:11px}.rb:hover{background:#47233a}.x{color:var(--danger)}
+.page{display:none}.page.on{display:block}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{background:linear-gradient(145deg,#191723,#10121c);border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0;box-shadow:0 12px 34px #0005}
+.card h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.s12{grid-column:span 12}.s8{grid-column:span 8}.s7{grid-column:span 7}.s5{grid-column:span 5}.s4{grid-column:span 4}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.w2{grid-column:span 2}
+label{display:block;color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:#0b121d;color:var(--text);padding:8px 10px;font:inherit;min-width:0}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--accent);border-color:var(--accent)}textarea{min-height:110px;resize:vertical}
+.stat{border:1px solid var(--line);border-radius:12px;background:#0b121d;padding:9px 11px}.stat b{display:block;font-size:24px;color:var(--good);font-variant-numeric:tabular-nums}.stat label{margin:0}
+.hint{color:var(--muted);font-size:12px;margin-top:8px}.info{margin-top:12px;padding:11px 13px;border-left:3px solid var(--accent);background:#0b121d;border-radius:8px;font-size:13px}.info p{margin:4px 0}.info b{color:var(--accent2)}
+.chk{display:flex;gap:8px;align-items:center;text-transform:none;font-size:13px;letter-spacing:0;color:var(--text);margin:0}.chk input{width:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.07em;padding:6px;border-bottom:1px solid var(--line)}td{padding:5px 6px;border-bottom:1px solid #263247}td input{padding:6px;width:62px}td.t{font-weight:800;color:var(--good)}
+.ri{display:flex;gap:7px;flex-wrap:wrap;align-items:flex-end;padding:9px;margin-bottom:8px;border:1px solid var(--line);border-radius:12px;background:#0b121d}.ri>input{flex:1 1 120px}.ri>input.n{flex:0 0 84px}.ri>input.e{flex:3 1 220px}
+.bad{color:var(--danger)!important}.res{color:var(--good);font-size:13px;margin-top:8px;min-height:18px}.items{display:grid;grid-template-columns:1fr;gap:10px}
+#toast{position:fixed;top:max(14px,env(safe-area-inset-top,0px));right:14px;z-index:99;min-width:180px;max-width:300px;padding:12px 16px;border:1px solid var(--accent);border-radius:14px;background:#12141f;box-shadow:0 14px 40px #000c;display:none}#toast b{font-size:34px;line-height:1;display:block}#toast span{font-size:12px;color:var(--muted)}
+@media(max-width:860px){.s8,.s7,.s5,.s4{grid-column:span 12}}
+.goodnote{border-left:3px solid var(--good);padding:9px 12px;background:#10251f;border-radius:6px;color:#bcebdc;font-size:12px}
+.roll-history{max-height:190px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.roll-entry{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#0c1019;font-size:12px}
+.roll-entry b{color:var(--accent2)}
+.dice-result{border-left:3px solid var(--accent);padding:7px 12px;background:#211522;border-radius:8px}
+.dice-result{font-size:26px;font-weight:850;color:var(--accent2);margin-top:10px}
+.free-dice{display:flex;flex-wrap:wrap;gap:9px;margin:6px 0 4px}
+.die-chip{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:#0b121d;overflow:hidden}
+.die-chip.on{border-color:var(--accent);background:#2a1824}
+.die-chip button{border:0;border-radius:0;background:transparent;padding:10px 12px;font-size:17px;line-height:1}
+.die-chip button:hover{background:#3a2330}
+.die-chip .dc-lab{min-width:66px;text-align:center;padding:2px 4px}
+.die-chip .dc-lab b{display:block;font-size:15px}
+.die-chip .dc-lab span{font-size:11px;color:var(--muted)}
+.fd-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fd{display:inline-flex;flex-direction:column;align-items:center;min-width:48px;padding:6px 9px;border:1px solid var(--line);border-radius:10px;background:#0c1019;font-weight:800;font-size:19px}
+.fd small{font-size:9px;color:var(--muted);font-weight:600}
+.fd.pick{border-color:var(--accent2);background:#16213d;color:var(--accent2)}
+.fd.drop{opacity:.38;text-decoration:line-through}
+.fd.top{color:var(--good)}
+.fd.low{color:var(--danger)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.it{margin-bottom:2px}
+
+.aba-conteudo{display:none}.tab.ativo{background:var(--accent);color:#08101e;border-color:var(--accent)}
+.grid>.card{margin:0}.s6{grid-column:span 6}
+h3,h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);margin:0 0 12px}
+input[type=checkbox]{width:auto;accent-color:var(--accent);margin:0}
+label input[type=checkbox]{vertical-align:-2px}
+.status-salvamento{align-self:center;font-size:12px;color:var(--good)}
+.input-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}.input-group{flex:1 1 180px}.input-group.mini{flex:0 1 100px}
+.atributos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.atributo,.res-card,.atk-card,.combate-box,.pv-box,.pe-box,.intg-box,.niveis-aptidao-box .nivel-aptidao-item,.contador-tecnicas-box{border:1px solid var(--line);border-radius:12px;background:#0b121d;padding:9px 11px;min-width:0}
+.atributo{text-align:center}.mod-display,.res-total,.atk-total,.valor-secundario,#defesa-total,.cd-total{font-size:26px;font-weight:850;color:var(--good);font-variant-numeric:tabular-nums}
+.atributo input{text-align:center}
+.status-container-horizontal{display:flex;flex-direction:column;gap:10px}
+.pv-inputs,.pe-inputs,.intg-inputs,.max-container,.habilidade-usos,.uso-contador{display:flex;align-items:center;gap:6px}
+.max-container{flex:1}.pv-inputs>input,.pe-inputs>input,.intg-inputs>input{flex:1;font-size:20px;font-weight:800}
+.combate-container{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
+.defesa-col,.secundarios-col{display:contents}.combate-inputs{display:flex;gap:6px;justify-content:center;margin-bottom:6px}
+.secundarios-extra-container{margin-top:10px}
+.resistencias-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}
+.res-card,.atk-card{text-align:center}.res-header,.atk-header{font-size:12px;font-weight:800;letter-spacing:.05em}
+.res-controles,.atk-controles{display:flex;gap:9px;align-items:center;justify-content:center;margin:6px 0}
+.res-controles label,.atk-controles label{margin:0;white-space:nowrap}.res-controles input[type=number],.atk-controles input[type=number]{width:64px}
+.morte-linha{display:flex;justify-content:space-around;margin-top:8px}.morte-grupo label{display:inline-block;margin:0 2px}.morte-grupo strong{display:block;font-size:12px}
+.input-desloc{width:72px;text-align:center;font-weight:800}
+.ataques-grid{display:grid;gap:10px}.atk-atributo{margin-bottom:8px}
+.tabela-pericias td{white-space:nowrap}.tabela-pericias td input[type=number]{width:56px}.total-pericia,.inv-per-total,.inv-mod{font-weight:800;color:var(--good)}
+.pericias-container{overflow-x:auto}
+.ataques-tabela-container,.inventario-box{overflow-x:auto}
+.tabela-ataques{min-width:760px}.tabela-ataques td{padding:4px 3px}.tabela-ataques td input{width:100%}.acao{white-space:nowrap;text-align:right}
+.anotacoes-container textarea{min-height:140px}
+.cd-especializacao-box,.cd-amaldicoado-box{text-align:center}.cd-header,.tecnica-header label{color:var(--accent2);font-weight:800;text-transform:uppercase;font-size:12px}
+.cd-linha{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);text-align:left}.cd-linha select,.cd-linha input[type=number]{width:80px}
+.treino-badge{font-size:10px;font-weight:800;color:var(--accent)}
+.habilidades-lista,.aptidoes-lista,.feiticos-lista,.nivel-feitico-conteudo,.acoes-lista-container{min-width:0}
+.habilidade-card,.aptidao-card,.feitico-card,.nivel-feitico-grupo,.dominio-card,.tecnica-maxima-card{border:1px solid var(--line);border-radius:12px;background:#0b121d;margin-bottom:8px;min-width:0}
+.habilidade-header,.aptidao-header,.feitico-header,.nivel-feitico-header,.dominio-header,.tecnica-maxima-header{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:9px;cursor:pointer}
+.habilidade-info-top{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0;align-items:center}.habilidade-nome{flex:1 1 140px;width:auto}.habilidade-usos{flex-wrap:wrap}.grid>.card{overflow-wrap:anywhere}.habilidade-usos label{margin:0}.habilidade-usos input{width:52px}.feitico-info-top{flex:1}
+.habilidade-acoes,.aptidao-acoes,.feitico-acoes{display:flex;gap:5px}
+.rotated{transform:rotate(180deg)}
+.habilidade-descricao,.aptidao-descricao,.feitico-detalhes,.nivel-feitico-conteudo,.dominio-conteudo,.tecnica-maxima-conteudo{padding:10px;border-top:1px solid var(--line)}
+.dominio-conteudo,.tecnica-maxima-conteudo{flex-direction:column;gap:10px}
+.btn-adicionar-habilidade,.btn-adicionar-aptidao,.btn-adicionar-feitico{width:100%;border-style:dashed}
+.feitico-campos-linha{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.feitico-rolagem{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-top:8px}.feitico-rolagem>div{flex:1 1 120px}
+.nivel-feitico-titulo,.dominio-titulo,.tecnica-maxima-titulo{font-weight:800;letter-spacing:.05em}.nivel-feitico-custo{color:var(--muted);font-size:12px;margin-left:auto}
+.registro-inventario-container{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;align-items:start}
+.coluna-esquerda,.coluna-direita{display:flex;flex-direction:column;gap:14px;min-width:0}
+.aparencia-box,.personalidade-tabela-box,.inventario-box,.amaldicoado-topo>div,.aptidoes-amaldicoadas-container,.feiticos-amaldicoados-container,.card-invocacao,.card-treino{background:linear-gradient(145deg,#191723,#10121c);border:1px solid var(--line);border-radius:16px;padding:15px;min-width:0;box-shadow:0 12px 34px #0005}
+.aparencia-imagem{width:100%;max-width:280px;aspect-ratio:3/4;margin:0 auto 10px;border:1px dashed var(--line);border-radius:12px;overflow:hidden}
+.placeholder-imagem{height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.upload-imagem-container{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+.btn-upload{border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;margin:0;color:var(--text)}
+.aparencia-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.tabela-inventario{min-width:420px}.tabela-inventario td{padding:3px}.tabela-inventario td input{width:100%}.tabela-inventario td:nth-child(n+2){width:82px}
+.espacos-info{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.amaldicoado-topo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr) minmax(0,2fr);gap:14px;align-items:start;margin-bottom:14px}
+.tecnica-descricao{margin-top:10px}.tecnica-descricao textarea{min-height:170px}
+.aptidoes-feiticos-wrapper,.dominios-tecnicas-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;margin-bottom:14px}
+.niveis-aptidao-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:6px;margin-bottom:10px;text-align:center}
+.topbar{margin-bottom:12px}
+.invocacoes-grid,.treinamentos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;align-items:start}
+.inv-titulo{display:flex;gap:6px;margin-bottom:6px}.inv-nome-input{font-weight:800}
+.inv-stats-topo{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.stat-box span,.sub-label-vida{font-size:10px;font-weight:750;color:var(--muted);text-transform:uppercase}
+.inv-tabela td{padding:3px}.inv-tabela input,.inv-tabela select{width:100%;padding:6px}
+.inv-secao-titulo{display:flex;justify-content:space-between;align-items:center;margin:12px 0 6px;font-weight:800;color:var(--accent2);font-size:12px;text-transform:uppercase}
+.acao-header-inv{display:flex;gap:5px;align-items:center}.acao-header-inv>input{flex:1}.uso-contador input{width:46px;padding:6px}.detalhes-acao-inv{display:none;margin:6px 0}.item-acao-inv{margin-bottom:6px}
+.treino-header{font-weight:800;text-transform:uppercase;color:var(--accent2);margin-bottom:6px}
+.etapa-item{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:700}
+.etapa-desc{grid-column:1/-1;margin:0;color:var(--muted);font-weight:400;font-size:12px}
+.treino-completo-titulo{margin-top:10px;font-weight:800;color:var(--good);font-size:12px;text-transform:uppercase}.treino-descricao p{margin:4px 0 0;font-size:12px}
+@media(max-width:860px){.s6{grid-column:span 12}.registro-inventario-container,.amaldicoado-topo,.aptidoes-feiticos-wrapper,.dominios-tecnicas-wrapper{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.combate-container{grid-template-columns:1fr}.tabela-pericias{font-size:12px}.tabela-pericias td,.tabela-pericias th{padding:4px 2px}.tabela-pericias td input[type=number]{width:42px;padding:5px}.tabela-pericias .rb{padding:5px 6px}.card{padding:12px}#toast{left:14px;max-width:none}}
+@media print{header .actions,.tabs,.topbar,#toast,#aba-dados,button{display:none!important}.aba-conteudo,.habilidade-descricao,.aptidao-descricao,.feitico-detalhes,.nivel-feitico-conteudo,.dominio-conteudo,.tecnica-maxima-conteudo,.detalhes-acao-inv{display:block!important}#aba-dados{display:none!important}body{background:#fff;color:#000}.card,.card *,input,select,textarea,[class*=box],[class*=card]{background:#fff!important;color:#000!important;box-shadow:none!important}}
+
+/* RPG Nexus theme integration */
+body.nexus-light{--bg:#f5f3fb;--panel:#ffffff;--panel2:#f0ecfa;--line:#ded7ed;--text:#211b32;--muted:#716a83;--accent:#7441df;--accent2:#8056d8;--good:#237a58;--danger:#bf4058;color-scheme:light;background:#f5f3fb!important;color:#211b32!important}
+body.nexus-light header{background:#ffffffed!important;border-color:#ded7ed!important}
+body.nexus-light .card,body.nexus-light .stat,body.nexus-light .ri,body.nexus-light .roll-entry,body.nexus-light .die-chip,body.nexus-light .info,body.nexus-light #toast{background:#fff!important;color:#211b32!important;border-color:#ded7ed!important;box-shadow:0 8px 24px #38265b10}
+body.nexus-light input,body.nexus-light select,body.nexus-light textarea{background:#faf9fd!important;color:#211b32!important;border-color:#ded7ed!important}
+body.nexus-light td{border-color:#e8e2f1!important}
+body.nexus-light .rb{background:#eee8fa!important;color:#5935a8!important;border-color:#d8c9f5!important}
+body.nexus-light .tab.on{color:#fff!important}
+</style></head><body>
+<header><div><div class="eyebrow">FICHA DE PERSONAGEM v2.5</div><h1>FEITICEIROS &amp; MALDIÇÕES</h1><div class="sub">Salva automaticamente neste navegador</div></div>
+<div class="actions"><span class="status-salvamento" id="status-salvamento"></span><button type="button" onclick="salvarFicha()">Salvar</button><button type="button" onclick="exportarFicha()">Exportar JSON</button><button type="button" onclick="document.getElementById('input-importar').click()">Importar</button><button type="button" onclick="window.print()">Imprimir / PDF</button><button type="button" class="x" onclick="resetarFicha()">Nova ficha</button><input type="file" id="input-importar" accept=".json,application/json" hidden onchange="importarFicha(event)"></div></header>
+<main><div class="tabs" style="flex-wrap:wrap"><button type="button" class="tab" id="btn-pericias" onclick="mostrarAba('pericias')">Ficha principal</button><button type="button" class="tab" id="btn-habilidades" onclick="mostrarAba('habilidades')">Habilidades</button><button type="button" class="tab" id="btn-registro" onclick="mostrarAba('registro')">Registro e Inventário</button><button type="button" class="tab" id="btn-amaldicoado" onclick="mostrarAba('amaldicoado')">Perfil Amaldiçoado</button><button type="button" class="tab" id="btn-invocacoes" onclick="mostrarAba('invocacoes')">Invocações</button><button type="button" class="tab" id="btn-treinamentos" onclick="mostrarAba('treinamentos')">Treinamentos</button><button type="button" class="tab" id="btn-dados" onclick="mostrarAba('dados')">Rolador de dados</button></div><section class="aba-conteudo" id="aba-pericias"><div class="grid"><div class="card s12"><h2>Identificação</h2><div class="info-primaria">
+<div class="input-row">
+<div class="input-group">
+<label>NOME</label>
+<input placeholder="Nome do Personagem" type="text"/>
+</div>
+<div class="input-group">
+<label>JOGADOR</label>
+<input placeholder="Seu nome" type="text"/>
+</div>
+<div class="input-group">
+<label>Nível</label>
+<input id="nivel-valor" oninput="atualizarTudo();" type="number" value="1"/>
+</div>
+</div>
+<div class="input-row">
+<div class="input-group">
+<label>ESPECIALIZAÇÃO</label>
+<input placeholder="Ex: Combate" type="text"/>
+</div>
+<div class="input-group">
+<label>TÉCNICA</label>
+<input placeholder="Sua Técnica" type="text"/>
+</div>
+<div class="input-group mini">
+<label>GRAU</label>
+<input placeholder="4º" type="text"/>
+</div>
+</div>
+</div></div><div class="card s12"><h2>Atributos</h2><section class="atributos-grid">
+<div class="atributo">
+<label>FORÇA</label>
+<div class="mod-display" id="for-mod">+0</div>
+<div class="valor-base-container">
+<input id="for-valor" oninput="calcularModificador('for')" type="number" value="10"/>
+</div>
+</div>
+<div class="atributo">
+<label>DESTREZA</label>
+<div class="mod-display" id="des-mod">+0</div>
+<div class="valor-base-container">
+<input id="des-valor" oninput="calcularModificador('des')" type="number" value="10"/>
+</div>
+</div>
+<div class="atributo">
+<label>CONSTITUIÇÃO</label>
+<div class="mod-display" id="con-mod">+0</div>
+<div class="valor-base-container">
+<input id="con-valor" oninput="calcularModificador('con')" type="number" value="10"/>
+</div>
+</div>
+<div class="atributo">
+<label>INTELIGÊNCIA</label>
+<div class="mod-display" id="int-mod">+0</div>
+<div class="valor-base-container">
+<input id="int-valor" oninput="calcularModificador('int')" type="number" value="10"/>
+</div>
+</div>
+<div class="atributo">
+<label>SABEDORIA</label>
+<div class="mod-display" id="sab-mod">+0</div>
+<div class="valor-base-container">
+<input id="sab-valor" oninput="calcularModificador('sab')" type="number" value="10"/>
+</div>
+</div>
+<div class="atributo">
+<label>PRESENÇA</label>
+<div class="mod-display" id="pre-mod">+0</div>
+<div class="valor-base-container">
+<input id="pre-valor" oninput="calcularModificador('pre')" type="number" value="10"/>
+</div>
+</div>
+</section></div><div class="card s4"><h2>Vida e energia</h2><div class="status-container-horizontal">
+<section class="status-vital box-vida">
+<div class="pv-box">
+<label>PONTOS DE VIDA</label>
+<div class="pv-inputs">
+<input class="input-atual" id="pv-atual" type="number" value="0"/>
+<div class="max-container">
+<span>/</span>
+<input class="input-max" id="pv-max" type="number" value="0"/>
+</div>
+</div>
+</div>
+</section>
+<section class="esforco box-esforco">
+<div class="pe-box">
+<label>PONTOS DE ENERGIA</label>
+<div class="pe-inputs">
+<input class="input-atual" id="pe-atual" type="number" value="0"/>
+<div class="max-container">
+<span>/</span>
+<input class="input-max" id="pe-max" type="number" value="0"/>
+</div>
+</div>
+</div>
+</section>
+<section class="integridade box-integridade">
+<div class="intg-box">
+<label>PONTOS DE INTEGRIDADE</label>
+<div class="intg-inputs">
+<input class="input-atual" id="intg-atual" type="number" value="0"/>
+<div class="max-container">
+<span>/</span>
+<input class="input-max" id="intg-max" type="number" value="0"/>
+</div>
+</div>
+</div>
+</section>
+</div></div><div class="card s8"><h2>Combate</h2><section class="combate-container">
+<div class="defesa-col">
+<div class="combate-box principal"> <label>DEFESA</label>
+<div id="defesa-total">10</div>
+
+<div class="combate-inputs">
+<div class="mini-input">
+<label>Equip.</label>
+<input id="def-equipo" oninput="calcularDefesa()" type="number" value="0"/>
+</div>
+<div class="mini-input">
+<label>Outros</label>
+<input id="def-outros" oninput="calcularDefesa()" type="number" value="0"/>
+</div>
+</div>
+</div>
+</div>
+<div class="secundarios-col">
+<div class="combate-box">
+<label>ATENÇÃO</label>
+<div class="valor-secundario" id="atencao-total">10</div>
+<div class="combate-inputs">
+<div class="mini-input">
+<label>Outros</label>
+<input id="atencao-outros" oninput="calcularAtenção()" type="number" value="0"/>
+</div>
+</div>
+</div>
+<div class="combate-box">
+<label>INICIATIVA</label>
+<div class="valor-secundario" id="iniciativa-total">+0</div>
+<div class="combate-inputs">
+<div class="mini-input">
+<label>Outros</label>
+<input id="iniciativa-outros" oninput="calcularIniciativa()" type="number" value="0"/>
+</div>
+</div>
+<button class="rb" data-label="Iniciativa" data-roll="iniciativa-total" type="button">🎲 Rolar</button></div>
+</div>
+</section><section class="secundarios-extra-container">
+<div class="resistencias-grid">
+
+<div class="res-card">
+<div class="res-header">TESTE DE MORTE</div>
+<div class="morte-linha">
+<div class="morte-grupo">
+<strong>Sucessos</strong>
+<label><input id="morte-s1" type="checkbox"/> </label>
+<label><input id="morte-s2" type="checkbox"/> </label>
+<label><input id="morte-s3" type="checkbox"/> </label>
+</div>
+<div class="morte-grupo">
+<strong>Fracassos</strong>
+<label><input id="morte-f1" type="checkbox"/> </label>
+<label><input id="morte-f2" type="checkbox"/> </label>
+<label><input id="morte-f3" type="checkbox"/> </label>
+</div>
+</div>
+</div>
+
+<div class="res-card rd-card">
+<div class="res-header">RESISTÊNCIAS</div>
+<div class="rd-area">
+<input id="rd-valor" placeholder="Ex: RD 5 Perfurante / RD 4 Cortante / Fogo" type="text"/>
+</div>
+</div>
+
+<div class="res-card">
+<div class="res-header">DESLOCAMENTO</div>
+<div class="res-total">
+<input class="input-desloc" id="desloc-valor" oninput="formatarDeslocamento()" type="text" value="9m"/>
+<span style="font-size: 1.2rem; color: #ccc; margin: 0 5px;">➔</span>
+<input class="input-desloc" id="desloc-quadrados" readonly="" type="text" value="6□"/>
+</div>
+</div>
+</div>
+</section></div><section class="resistencias-container card s12">
+<h3>TESTES DE RESISTÊNCIA</h3>
+<div class="resistencias-grid">
+<div class="res-card">
+<div class="res-header">ASTÚCIA <small>(INT)</small></div>
+<div class="res-total" id="ast-total">+0</div>
+<div class="res-controles">
+<label><input id="ast-treino" onchange="calcularResistencia('ast', 'int')" type="checkbox"/> T</label>
+<label><input id="ast-mestre" onchange="calcularResistencia('ast', 'int')" type="checkbox"/> M</label>
+<input id="ast-outros" oninput="calcularResistencia('ast', 'int')" placeholder="Outros" type="number" value="0"/>
+</div>
+<button class="rb" data-label="TR Astúcia" data-roll="ast-total" type="button">🎲 Rolar</button></div>
+<div class="res-card">
+<div class="res-header">FORTITUDE <small>(CON)</small></div>
+<div class="res-total" id="fort-total">+0</div>
+<div class="res-controles">
+<label><input id="fort-treino" onchange="calcularResistencia('fort', 'con')" type="checkbox"/> T</label>
+<label><input id="fort-mestre" onchange="calcularResistencia('fort', 'con')" type="checkbox"/> M</label>
+<input id="fort-outros" oninput="calcularResistencia('fort', 'con')" type="number" value="0"/>
+</div>
+<button class="rb" data-label="TR Fortitude" data-roll="fort-total" type="button">🎲 Rolar</button></div>
+<div class="res-card">
+<div class="res-header">REFLEXOS <small>(DES)</small></div>
+<div class="res-total" id="refl-total">+0</div>
+<div class="res-controles">
+<label><input id="refl-treino" onchange="calcularResistencia('refl', 'des')" type="checkbox"/> T</label>
+<label><input id="refl-mestre" onchange="calcularResistencia('refl', 'des')" type="checkbox"/> M</label>
+<input id="refl-outros" oninput="calcularResistencia('refl', 'des')" type="number" value="0"/>
+</div>
+<button class="rb" data-label="TR Reflexos" data-roll="refl-total" type="button">🎲 Rolar</button></div>
+<div class="res-card">
+<div class="res-header">VONTADE <small>(SAB)</small></div>
+<div class="res-total" id="vont-total">+0</div>
+<div class="res-controles">
+<label><input id="vont-treino" onchange="calcularResistencia('vont', 'sab')" type="checkbox"/> T</label>
+<label><input id="vont-mestre" onchange="calcularResistencia('vont', 'sab')" type="checkbox"/> M</label>
+<input id="vont-outros" oninput="calcularResistencia('vont', 'sab')" type="number" value="0"/>
+</div>
+<button class="rb" data-label="TR Vontade" data-roll="vont-total" type="button">🎲 Rolar</button></div>
+<div class="res-card">
+<div class="res-header">INTEGRIDADE <small>(CON)</small></div>
+<div class="res-total" id="intg-res-total">+0</div>
+<div class="res-controles">
+<label><input id="intg-res-treino" onchange="calcularResistencia('intg-res', 'con')" type="checkbox"/> T</label>
+<label><input id="intg-res-mestre" onchange="calcularResistencia('intg-res', 'con')" type="checkbox"/> M</label>
+<input id="intg-res-outros" oninput="calcularResistencia('intg-res', 'con')" placeholder="0" type="number" value="0"/>
+</div>
+<button class="rb" data-label="TR Integridade" data-roll="intg-res-total" type="button">🎲 Rolar</button></div>
+</div>
+</section><section class="pericias-container card s7">
+<h3>PERÍCIAS</h3>
+<table class="tabela-pericias">
+<thead>
+<tr>
+<th>Perícia</th>
+<th>Attr</th>
+<th>Treino</th>
+<th>Outros</th> <th>Total</th>
+<th></th></tr>
+</thead>
+<tbody>
+<tr>
+<td>Atletismo</td>
+<td>FOR</td>
+<td>
+<input id="atl-treino" onchange="calcularPericia('atl', 'for')" type="checkbox"/> <span>T</span>
+<input id="atl-mestre" onchange="calcularPericia('atl', 'for')" type="checkbox"/> <span>M</span>
+</td>
+<td><input class="input-pequeno" id="atl-outros" oninput="calcularPericia('atl', 'for')" type="number" value="0"/></td>
+<td class="total-pericia" id="atl-total">+0</td>
+<td><button class="rb" data-label="Atletismo" data-roll="atl-total" type="button">🎲</button></td></tr>
+<tr>
+<td>Acrobacia</td>
+<td>DES</td>
+<td>
+<input id="acr-treino" onchange="calcularPericia('acr', 'des')" type="checkbox"/> <span>T</span>
+<input id="acr-mestre" onchange="calcularPericia('acr', 'des')" type="checkbox"/> <span>M</span>
+</td>
+<td><input class="input-pequeno" id="acr-outros" oninput="calcularPericia('acr', 'des')" type="number" value="0"/></td>
+<td class="total-pericia" id="acr-total">+0</td>
+<td><button class="rb" data-label="Acrobacia" data-roll="acr-total" type="button">🎲</button></td></tr>
+<tr>
+<td>Furtividade</td>
+<td>DES</td>
+<td>
+<input id="furt-treino" onchange="calcularPericia('furt', 'des')" type="checkbox"/> <span>T</span>
+<input id="furt-mestre" onchange="calcularPericia('furt', 'des')" type="checkbox"/> <span>M</span>
+</td>
+<td><input class="input-pequeno" id="furt-outros" oninput="calcularPericia('furt', 'des')" type="number" value="0"/></td>
+<td class="total-pericia" id="furt-total">+0</td>
+<td><button class="rb" data-label="Furtividade" data-roll="furt-total" type="button">🎲</button></td></tr>
+<tr>
+<td>Prestidigitação</td>
+<td>DES</td>
+<td>
+<input id="prs-treino" onchange="calcularPericia('prs', 'des')" type="checkbox"/> <span>T</span>
+<input id="prs-mestre" onchange="calcularPericia('prs', 'des')" type="checkbox"/> <span>M</span>
+</td>
+<td><input class="input-pequeno" id="prs-outros" oninput="calcularPericia('prs', 'des')" type="number" value="0"/></td>
+<td class="total-pericia" id="prs-total">+0</td>
+<td><button class="rb" data-label="Prestidigitação" data-roll="prs-total" type="button">🎲</button></td></tr>
+<tr>
+<td>Feitiçaria</td>
+<td>INT</td>
+<td>
+<input id="fei-treino" onchange="calcularPericia('fei', 'int')" type="checkbox"/> <span>T</span>
+<input id="fei-mestre" onchange="calcularPericia('fei', 'int')" type="checkbox"/> <span>M</span>
+</td>
+<td><input class="input-pequeno" id="fei-outros" oninput="calcularPericia('fei', 'int')" type="number" value="0"/></td>
+<td class="total-pericia" id="fei-total">+0</td>
+<td><button class="rb" data-label="Feitiçaria" data-roll="fei-total" type="button">🎲</button></td></tr>
+<tr>
+<td>História</td>
+<td>INT</td>
+<td>
+<input id="his-treino" onchange="calcularPericia('his', 'int')" type="checkbox"/> <span>T</span>
+<input id="his-mestre" onchange="calcularPericia('his', 'int')" type="checkbox"/> <span>M</span>
+</td>
+<td><input class="input-pequeno" id="his-outros" oninput="calcularPericia('his', 'int')" type="number" value="0"/></td>
+<td class="total-pericia" id="his-total">+0</td>
+<td><button class="rb" data-label="História" data-roll="his-total" type="button">🎲</button></td></tr>
+<tr>
+<td>Investigação</td>
+<td>INT</td>
+<td>
+<input id="inves-treino" onchange="calcularPericia('inves', 'int')" type="checkbox"/> <span>T</span>
+<input id="inves-mestre" onchange="calcularPericia('inves', 'int')" type="checkbox"/> <span>M</span>
+</td>
+<td><input class="input-pequeno" id="inves-outros" oninput="calcularPericia('inves', 'int')" type="number" value="0"/></td>
+<td class="total-pericia" id="inves-total">+0</td>
+<td><button class="rb" data-label="Investigação" data-roll="inves-total" type="button">🎲</button></td></tr>
+<tr>
+<td>Ofício</td>
+<td>INT</td>
+<td>
+<input id="ofi1-treino" onchange="calcularPericia('ofi1', 'int')" type="checkbox"/> <span>T</span>
+<input id="ofi1-mestre" onchange="calcularPericia('ofi1', 'int')" type="checkbox"/> <span>M</span>
+</td>
+<td><input class="input-pequeno" id="ofi1-outros" oninput="calcularPericia('ofi1', 'int')" type="number" value="0"/></td>
+<td class="total-pericia" id="ofi1-total">+0</td>
+<td><button class="rb" data-label="Ofício" data-roll="ofi1-total" type="button">🎲</button></td></tr>
+<tr>
+<td>Ofício</td>
+<td>INT</td>
+<td>
+<input id="ofi2-treino" onchange="calcularPericia('ofi2', 'int')" type="checkbox"/> <span>T</span>
+<input id="ofi2-mestre" onchange="calcularPericia('ofi2', 'int')" type="checkbox"/> <span>M</span>
+</td>
+<td><input class="input-pequeno" id="ofi2-outros" oninput="calcularPericia('ofi2', 'int')" type="number" value="0"/></td>
+<td class="total-pericia" id="ofi2-total">+0</td>
+<td><button class="rb" data-label="Ofício" data-roll="ofi2-total" type="button">🎲</button></td></tr>
+<tr>
+<td>Tecnologia</td>
+<td>INT</td>
+<td>
+<input id="tec-treino" onchange="calcularPericia('tec', 'int')" type="checkbox"/> <span>T</span>
+<input id="tec-mestre" onchange="calcularPericia('tec', 'int')" type="checkbox"/> <span>M</span>
+</td>
+<td><input class="input-pequeno" id="tec-outros" oninput="calcularPericia('tec', 'int')" type="number" value="0"/></td>
+<td class="total-pericia" id="tec-total">+0</td>
+<td><button class="rb" data-label="Tecnologia" data-roll="tec-total" type="button">🎲</button></td></tr>
+<tr>
+<td>Direção</td>
+<td>SAB</td>
+<td>
+<input id="dir-treino" onchange="calcularPericia('dir', 'sab')" type="checkbox"/> <span>T</span>
+<input id="dir-mestre" onchange="calcularPericia('dir', 'sab')" type="checkbox"/> <span>M</span>
+</td>
+<td><input class="input-pequeno" id="dir-outros" oninput="calcularPericia('dir', 'sab')" type="number" value="0"/></td>
+<td class="total-pericia" id="dir-total">+0</td>
+<td><button class="rb" data-label="Direção" data-roll="dir-total" type="button">🎲</button></td></tr>
+<tr>
+<td>Intuição</td>
+<td>SAB</td>
+<td>
+<input id="intu-treino" onchange="calcularPericia('intu', 'sab')" type="checkbox"/> <span>T</span>
+<input id="intu-mestre" onchange="calcularPericia('intu', 'sab')" type="checkbox"/> <span>M</span>
+</td>
+<td><input class="input-pequeno" id="intu-outros" oninput="calcularPericia('intu', 'sab')" type="number" value="0"/></td>
+<td class="total-pericia" id="intu-total">+0</td>
+<td><button class="rb" data-label="Intuição" data-roll="intu-total" type="button">🎲</button></td></tr>
+<tr>
+<td>Medicina</td>
+<td>SAB</td>
+<td>
+<input id="med-treino" onchange="calcularPericia('med', 'sab')" type="checkbox"/> <span>T</span>
+<input id="med-mestre" onchange="calcularPericia('med', 'sab')" type="checkbox"/> <span>M</span>
+</td>
+<td><input class="input-pequeno" id="med-outros" oninput="calcularPericia('med', 'sab')" type="number" value="0"/></td>
+<td class="total-pericia" id="med-total">+0</td>
+<td><button class="rb" data-label="Medicina" data-roll="med-total" type="button">🎲</button></td></tr>
+<tr>
+<td>Ocultismo</td>
+<td>SAB</td>
+<td>
+<input id="ocu-treino" onchange="calcularPericia('ocu', 'sab')" type="checkbox"/> <span>T</span>
+<input id="ocu-mestre" onchange="calcularPericia('ocu', 'sab')" type="checkbox"/> <span>M</span>
+</td>
+<td><input class="input-pequeno" id="ocu-outros" oninput="calcularPericia('ocu', 'sab')" type="number" value="0"/></td>
+<td class="total-pericia" id="ocu-total">+0</td>
+<td><button class="rb" data-label="Ocultismo" data-roll="ocu-total" type="button">🎲</button></td></tr>
+<tr>
+<td>Percepção</td>
+<td>SAB</td>
+<td>
+<input id="pcp-treino" onchange="calcularPericia('pcp', 'sab')" type="checkbox"/> <span>T</span>
+<input id="pcp-mestre" onchange="calcularPericia('pcp', 'sab')" type="checkbox"/> <span>M</span>
+</td>
+<td><input class="input-pequeno" id="pcp-outros" oninput="calcularPericia('pcp', 'sab')" type="number" value="0"/></td>
+<td class="total-pericia" id="pcp-total">+0</td>
+<td><button class="rb" data-label="Percepção" data-roll="pcp-total" type="button">🎲</button></td></tr>
+<tr>
+<td>Sobrevivência</td>
+<td>SAB</td>
+<td>
+<input id="scia-treino" onchange="calcularPericia('scia', 'sab')" type="checkbox"/> <span>T</span>
+<input id="scia-mestre" onchange="calcularPericia('scia', 'sab')" type="checkbox"/> <span>M</span>
+</td>
+<td><input class="input-pequeno" id="scia-outros" oninput="calcularPericia('scia', 'sab')" type="number" value="0"/></td>
+<td class="total-pericia" id="scia-total">+0</td>
+<td><button class="rb" data-label="Sobrevivência" data-roll="scia-total" type="button">🎲</button></td></tr>
+<tr>
+<td>Enganação</td>
+<td>PRE</td>
+<td>
+<input id="eng-treino" onchange="calcularPericia('eng', 'pre')" type="checkbox"/> <span>T</span>
+<input id="eng-mestre" onchange="calcularPericia('eng', 'pre')" type="checkbox"/> M
+        </td>
+<td><input class="input-pequeno" id="eng-outros" oninput="calcularPericia('eng', 'pre')" type="number" value="0"/></td>
+<td class="total-pericia" id="eng-total">+0</td>
+<td><button class="rb" data-label="Enganação" data-roll="eng-total" type="button">🎲</button></td></tr>
+<tr>
+<td>Intimidação</td>
+<td>PRE</td>
+<td>
+<input id="inti-treino" onchange="calcularPericia('inti', 'pre')" type="checkbox"/> <span>T</span>
+<input id="inti-mestre" onchange="calcularPericia('inti', 'pre')" type="checkbox"/> M
+        </td>
+<td><input class="input-pequeno" id="inti-outros" oninput="calcularPericia('inti', 'pre')" type="number" value="0"/></td>
+<td class="total-pericia" id="inti-total">+0</td>
+<td><button class="rb" data-label="Intimidação" data-roll="inti-total" type="button">🎲</button></td></tr>
+<tr>
+<td>Performance</td>
+<td>PRE</td>
+<td>
+<input id="pce-treino" onchange="calcularPericia('pce', 'pre')" type="checkbox"/> <span>T</span>
+<input id="pce-mestre" onchange="calcularPericia('pce', 'pre')" type="checkbox"/> <span>M</span>
+</td>
+<td><input class="input-pequeno" id="pce-outros" oninput="calcularPericia('pce', 'pre')" type="number" value="0"/></td>
+<td class="total-pericia" id="pce-total">+0</td>
+<td><button class="rb" data-label="Performance" data-roll="pce-total" type="button">🎲</button></td></tr>
+<tr>
+<td>Persuasão</td>
+<td>PRE</td>
+<td>
+<input id="pao-treino" onchange="calcularPericia('pao', 'pre')" type="checkbox"/> <span>T</span>
+<input id="pao-mestre" onchange="calcularPericia('pao', 'pre')" type="checkbox"/> <span>M</span>
+</td>
+<td><input class="input-pequeno" id="pao-outros" oninput="calcularPericia('pao', 'pre')" type="number" value="0"/></td>
+<td class="total-pericia" id="pao-total">+0</td>
+<td><button class="rb" data-label="Persuasão" data-roll="pao-total" type="button">🎲</button></td></tr>
+</tbody>
+</table>
+</section><div class="card s5"><h2>Jogadas de ataque</h2><div class="ataques-grid">
+<div class="atk-card">
+<div class="atk-header">CORPO A CORPO</div>
+<div class="atk-total" id="cac-total">+0</div>
+<div class="atk-controles">
+<label><input id="cac-treino" onchange="atualizarTudo()" type="checkbox"/> T</label>
+<input id="cac-outros" oninput="atualizarTudo()" placeholder="Outros" type="number" value="0"/>
+</div>
+<div class="atk-atributo">
+<label>Atributo</label>
+<select id="cac-attr" onchange="atualizarTudo()">
+<option value="for">FOR</option>
+<option value="des">DES</option>
+<option value="con">CON</option>
+<option value="int">INT</option>
+<option value="sab">SAB</option>
+<option value="pre">PRE</option>
+</select>
+</div>
+<button class="rb" data-label="Ataque corpo a corpo" data-roll="cac-total" type="button">🎲 Rolar</button></div>
+<div class="atk-card">
+<div class="atk-header">A DISTÂNCIA</div>
+<div class="atk-total" id="dist-total">+0</div>
+<div class="atk-controles">
+<label><input id="dist-treino" onchange="atualizarTudo()" type="checkbox"/> T</label>
+<input id="dist-outros" oninput="atualizarTudo()" placeholder="Outros" type="number" value="0"/>
+</div>
+<div class="atk-atributo">
+<label>Atributo</label>
+<select id="dist-attr" onchange="atualizarTudo()">
+<option value="des">DES</option>
+<option value="for">FOR</option>
+<option value="con">CON</option>
+<option value="int">INT</option>
+<option value="sab">SAB</option>
+<option value="pre">PRE</option>
+</select>
+</div>
+<button class="rb" data-label="Ataque a distância" data-roll="dist-total" type="button">🎲 Rolar</button></div>
+<div class="atk-card">
+<div class="atk-header">AMALDIÇOADO</div>
+<div class="atk-total" id="amal-total">+0</div>
+<div class="atk-controles">
+<label><input id="amal-treino" onchange="atualizarTudo()" type="checkbox"/> T</label>
+<input id="amal-outros" oninput="atualizarTudo()" placeholder="Outros" type="number" value="0"/>
+</div>
+<div class="atk-atributo">
+<label>Atributo</label>
+<select id="amal-attr" onchange="atualizarTudo()">
+<option value="int">INT</option>
+<option value="pre">PRE</option>
+<option value="sab">SAB</option>
+<option value="for">FOR</option>
+<option value="des">DES</option>
+<option value="con">CON</option>
+</select>
+</div>
+<button class="rb" data-label="Ataque amaldiçoado" data-roll="amal-total" type="button">🎲 Rolar</button></div>
+</div></div><div class="ataques-tabela-container card s12">
+<h3>ATAQUES</h3>
+<table class="tabela-ataques">
+<thead>
+<tr>
+<th>ATAQUE</th>
+<th>BÔNUS</th>
+<th>DANO</th>
+<th>CRIT.</th>
+<th>TIPO</th>
+<th>ALCANCE</th>
+<th>PROPRIEDADES</th>
+<th></th></tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="ATAQUE"><input aria-label="ATAQUE" type="text"/></td>
+<td data-l="BÔNUS"><input aria-label="BÔNUS" type="text"/></td>
+<td data-l="DANO"><input aria-label="DANO" type="text"/></td>
+<td data-l="CRIT."><input aria-label="CRIT." type="text"/></td>
+<td data-l="TIPO"><input aria-label="TIPO" type="text"/></td>
+<td data-l="ALCANCE"><input aria-label="ALCANCE" type="text"/></td>
+<td data-l="PROPRIEDADES"><input aria-label="PROPRIEDADES" type="text"/></td>
+<td class="acao"><button class="rb" data-atq="1" type="button">🎲 Atacar</button></td></tr>
+<tr>
+<td data-l="ATAQUE"><input aria-label="ATAQUE" type="text"/></td>
+<td data-l="BÔNUS"><input aria-label="BÔNUS" type="text"/></td>
+<td data-l="DANO"><input aria-label="DANO" type="text"/></td>
+<td data-l="CRIT."><input aria-label="CRIT." type="text"/></td>
+<td data-l="TIPO"><input aria-label="TIPO" type="text"/></td>
+<td data-l="ALCANCE"><input aria-label="ALCANCE" type="text"/></td>
+<td data-l="PROPRIEDADES"><input aria-label="PROPRIEDADES" type="text"/></td>
+<td class="acao"><button class="rb" data-atq="1" type="button">🎲 Atacar</button></td></tr>
+<tr>
+<td data-l="ATAQUE"><input aria-label="ATAQUE" type="text"/></td>
+<td data-l="BÔNUS"><input aria-label="BÔNUS" type="text"/></td>
+<td data-l="DANO"><input aria-label="DANO" type="text"/></td>
+<td data-l="CRIT."><input aria-label="CRIT." type="text"/></td>
+<td data-l="TIPO"><input aria-label="TIPO" type="text"/></td>
+<td data-l="ALCANCE"><input aria-label="ALCANCE" type="text"/></td>
+<td data-l="PROPRIEDADES"><input aria-label="PROPRIEDADES" type="text"/></td>
+<td class="acao"><button class="rb" data-atq="1" type="button">🎲 Atacar</button></td></tr>
+<tr>
+<td data-l="ATAQUE"><input aria-label="ATAQUE" type="text"/></td>
+<td data-l="BÔNUS"><input aria-label="BÔNUS" type="text"/></td>
+<td data-l="DANO"><input aria-label="DANO" type="text"/></td>
+<td data-l="CRIT."><input aria-label="CRIT." type="text"/></td>
+<td data-l="TIPO"><input aria-label="TIPO" type="text"/></td>
+<td data-l="ALCANCE"><input aria-label="ALCANCE" type="text"/></td>
+<td data-l="PROPRIEDADES"><input aria-label="PROPRIEDADES" type="text"/></td>
+<td class="acao"><button class="rb" data-atq="1" type="button">🎲 Atacar</button></td></tr>
+<tr>
+<td data-l="ATAQUE"><input aria-label="ATAQUE" type="text"/></td>
+<td data-l="BÔNUS"><input aria-label="BÔNUS" type="text"/></td>
+<td data-l="DANO"><input aria-label="DANO" type="text"/></td>
+<td data-l="CRIT."><input aria-label="CRIT." type="text"/></td>
+<td data-l="TIPO"><input aria-label="TIPO" type="text"/></td>
+<td data-l="ALCANCE"><input aria-label="ALCANCE" type="text"/></td>
+<td data-l="PROPRIEDADES"><input aria-label="PROPRIEDADES" type="text"/></td>
+<td class="acao"><button class="rb" data-atq="1" type="button">🎲 Atacar</button></td></tr>
+</tbody>
+</table>
+</div><div class="anotacoes-container card s6">
+<h3>TREINAMENTOS (Proficiências)</h3>
+<textarea id="treinamentos-texto" placeholder="Idiomas, Armas, Veículos..."></textarea>
+</div><div class="anotacoes-container card s6">
+<h3>CARACTERÍSTICAS</h3>
+<textarea id="carac-texto" placeholder="Inato, Derivado, Restringido..."></textarea>
+</div><div class="anotacoes-container card s12">
+<h3>ANOTAÇÕES</h3>
+<textarea id="anotacoes-texto" placeholder="Escreva aqui..."></textarea>
+</div></div></section><section class="aba-conteudo" id="aba-habilidades"><div class="grid"><div class="card s4"><div class="cd-especializacao-box">
+<div class="cd-header">CD Especialização</div>
+<div class="cd-total" id="cd-espec-total">12</div>
+<div class="cd-detalhes">
+<div class="cd-linha">
+<span>Base</span>
+<span class="cd-valor">10</span>
+</div>
+<div class="cd-linha">
+<span>Atributo</span>
+<select id="cd-espec-attr" onchange="atualizarTudo()">
+<option value="for">FOR</option>
+<option value="des">DES</option>
+<option value="con">CON</option>
+<option selected="" value="int">INT</option>
+<option value="sab">SAB</option>
+<option value="pre">PRE</option>
+</select>
+<span class="cd-valor" id="cd-espec-mod-valor">0</span>
+</div>
+<div class="cd-linha">
+<span>Treino</span>
+<input id="cd-espec-treino" onchange="atualizarTudo()" type="checkbox"/>
+<span class="cd-valor" id="cd-espec-treino-valor">2</span>
+</div>
+<div class="cd-linha">
+<span>Nível/2</span>
+<span class="cd-valor" id="cd-espec-nivel-valor">0</span>
+</div>
+<div class="cd-linha">
+<span>Outros</span>
+<input id="cd-espec-outros" oninput="atualizarTudo()" type="number" value="0"/>
+</div>
+</div>
+</div></div><div class="card s8"><h2>Habilidades</h2><div class="habilidades-lista" id="lista-habilidades">
+<div class="habilidade-card">
+<div class="habilidade-header" onclick="toggleHabilidade(this)">
+<div class="habilidade-info-top">
+<input class="habilidade-nome" onclick="event.stopPropagation()" placeholder="Nome da Habilidade" type="text"/>
+<div class="habilidade-usos">
+<label>Atual</label>
+<input min="0" onclick="event.stopPropagation()" type="number" value="0"/>
+<span>/</span>
+<label>Máx.</label>
+<input min="0" onclick="event.stopPropagation()" type="number" value="0"/>
+</div>
+</div>
+<div class="habilidade-acoes">
+<button class="toggle-btn">▼</button>
+<button class="btn-remover-habilidade" onclick="removerHabilidade(this); event.stopPropagation();">🗑️</button>
+</div>
+</div>
+<div class="habilidade-descricao" style="display: none;">
+<textarea placeholder="Descrição da habilidade..."></textarea>
+</div>
+</div>
+<div class="habilidade-card">
+<div class="habilidade-header" onclick="toggleHabilidade(this)">
+<div class="habilidade-info-top">
+<input class="habilidade-nome" onclick="event.stopPropagation()" placeholder="Nome da Habilidade" type="text"/>
+<div class="habilidade-usos">
+<label>Atual</label>
+<input min="0" onclick="event.stopPropagation()" type="number" value="0"/>
+<span>/</span>
+<label>Máx.</label>
+<input min="0" onclick="event.stopPropagation()" type="number" value="0"/>
+</div>
+</div>
+<div class="habilidade-acoes">
+<button class="toggle-btn">▼</button>
+<button class="btn-remover-habilidade" onclick="removerHabilidade(this); event.stopPropagation();">🗑️</button>
+</div>
+</div>
+<div class="habilidade-descricao" style="display: none;">
+<textarea placeholder="Descrição da habilidade..."></textarea>
+</div>
+</div>
+<div class="habilidade-card">
+<div class="habilidade-header" onclick="toggleHabilidade(this)">
+<div class="habilidade-info-top">
+<input class="habilidade-nome" onclick="event.stopPropagation()" placeholder="Nome da Habilidade" type="text"/>
+<div class="habilidade-usos">
+<label>Atual</label>
+<input min="0" onclick="event.stopPropagation()" type="number" value="0"/>
+<span>/</span>
+<label>Máx.</label>
+<input min="0" onclick="event.stopPropagation()" type="number" value="0"/>
+</div>
+</div>
+<div class="habilidade-acoes">
+<button class="toggle-btn">▼</button>
+<button class="btn-remover-habilidade" onclick="removerHabilidade(this); event.stopPropagation();">🗑️</button>
+</div>
+</div>
+<div class="habilidade-descricao" style="display: none;">
+<textarea placeholder="Descrição da habilidade..."></textarea>
+</div>
+</div>
+<div class="habilidade-card">
+<div class="habilidade-header" onclick="toggleHabilidade(this)">
+<div class="habilidade-info-top">
+<input class="habilidade-nome" onclick="event.stopPropagation()" placeholder="Nome da Habilidade" type="text"/>
+<div class="habilidade-usos">
+<label>Atual</label>
+<input min="0" onclick="event.stopPropagation()" type="number" value="0"/>
+<span>/</span>
+<label>Máx.</label>
+<input min="0" onclick="event.stopPropagation()" type="number" value="0"/>
+</div>
+</div>
+<div class="habilidade-acoes">
+<button class="toggle-btn">▼</button>
+<button class="btn-remover-habilidade" onclick="removerHabilidade(this); event.stopPropagation();">🗑️</button>
+</div>
+</div>
+<div class="habilidade-descricao" style="display: none;">
+<textarea placeholder="Descrição da habilidade..."></textarea>
+</div>
+</div>
+<div class="habilidade-card">
+<div class="habilidade-header" onclick="toggleHabilidade(this)">
+<div class="habilidade-info-top">
+<input class="habilidade-nome" onclick="event.stopPropagation()" placeholder="Nome da Habilidade" type="text"/>
+<div class="habilidade-usos">
+<label>Atual</label>
+<input min="0" onclick="event.stopPropagation()" type="number" value="0"/>
+<span>/</span>
+<label>Máx.</label>
+<input min="0" onclick="event.stopPropagation()" type="number" value="0"/>
+</div>
+</div>
+<div class="habilidade-acoes">
+<button class="toggle-btn">▼</button>
+<button class="btn-remover-habilidade" onclick="removerHabilidade(this); event.stopPropagation();">🗑️</button>
+</div>
+</div>
+<div class="habilidade-descricao" style="display: none;">
+<textarea placeholder="Descrição da habilidade..."></textarea>
+</div>
+</div>
+<div class="habilidade-card">
+<div class="habilidade-header" onclick="toggleHabilidade(this)">
+<div class="habilidade-info-top">
+<input class="habilidade-nome" onclick="event.stopPropagation()" placeholder="Nome da Habilidade" type="text"/>
+<div class="habilidade-usos">
+<label>Atual</label>
+<input min="0" onclick="event.stopPropagation()" type="number" value="0"/>
+<span>/</span>
+<label>Máx.</label>
+<input min="0" onclick="event.stopPropagation()" type="number" value="0"/>
+</div>
+</div>
+<div class="habilidade-acoes">
+<button class="toggle-btn">▼</button>
+<button class="btn-remover-habilidade" onclick="removerHabilidade(this); event.stopPropagation();">🗑️</button>
+</div>
+</div>
+<div class="habilidade-descricao" style="display: none;">
+<textarea placeholder="Descrição da habilidade..."></textarea>
+</div>
+</div>
+
+<button class="btn-adicionar-habilidade" onclick="adicionarHabilidade()">
+    ➕ Adicionar Habilidade
+  </button>
+</div></div></div></section><section class="aba-conteudo" id="aba-registro"><div class="registro-inventario-container">
+
+<div class="coluna-esquerda">
+
+<section class="aparencia-box">
+<div class="aparencia-imagem" id="aparencia-preview">
+<div class="placeholder-imagem" id="placeholder-texto">APARÊNCIA</div>
+<img id="imagem-personagem" style="display: none; width: 100%; height: 100%; object-fit: cover;"/>
+</div>
+<div class="upload-imagem-container">
+<label class="btn-upload" for="upload-aparencia">
+      📷 Adicionar Imagem
+    </label>
+<input accept="image/*" id="upload-aparencia" style="display: none;" type="file"/>
+<button class="btn-remover" id="btn-remover-imagem" style="display: none;">
+      🗑️ Remover
+    </button>
+</div>
+<div class="aparencia-campos">
+<div class="campo-aparencia">
+<label>NOME</label>
+<input placeholder="Nome" type="text"/>
+</div>
+<div class="campo-aparencia">
+<label>IDADE</label>
+<input placeholder="25" type="text"/>
+</div>
+<div class="campo-aparencia">
+<label>ALTURA</label>
+<input placeholder="1,75m" type="text"/>
+</div>
+<div class="campo-aparencia">
+<label>PESO</label>
+<input placeholder="70kg" type="text"/>
+</div>
+<div class="campo-aparencia">
+<label>GÊNERO</label>
+<input placeholder="Masculino" type="text"/>
+</div>
+<div class="campo-aparencia">
+<label>CABELOS</label>
+<input placeholder="Preto" type="text"/>
+</div>
+<div class="campo-aparencia">
+<label>OLHOS</label>
+<input placeholder="Castanhos" type="text"/>
+</div>
+<div class="campo-aparencia">
+<label>PELE</label>
+<input placeholder="Morena" type="text"/>
+</div>
+<div class="campo-aparencia">
+<label>ROUPAS</label>
+<input placeholder="Estilo" type="text"/>
+</div>
+<div class="campo-aparencia">
+<label>MARCA</label>
+<input placeholder="Cicatrizes" type="text"/>
+</div>
+</div>
+</section>
+
+<section class="personalidade-tabela-box">
+<h3>TRAÇOS DE PERSONALIDADE</h3>
+<textarea placeholder="Descreva..."></textarea>
+</section>
+<section class="personalidade-tabela-box">
+<h3>IDEAIS</h3>
+<textarea placeholder="Quais são..."></textarea>
+</section>
+<section class="personalidade-tabela-box">
+<h3>LIGAÇÕES</h3>
+<textarea placeholder="Pessoas, lugares..."></textarea>
+</section>
+<section class="personalidade-tabela-box">
+<h3>COMPLICAÇÕES</h3>
+<textarea placeholder="Fraquezas..."></textarea>
+</section>
+<section class="personalidade-tabela-box">
+<h3>DOMÍNIO INATO</h3>
+<textarea placeholder="Descrição..."></textarea>
+</section>
+</div>
+
+<div class="coluna-direita">
+<section class="inventario-box">
+<h3>INVENTÁRIO</h3>
+<table class="tabela-inventario">
+<thead>
+<tr>
+<th>NOME DO ITEM</th>
+<th>QUANT.</th>
+<th>PESO</th>
+<th>PREÇO</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr><tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+<tr><td><input class="item-nome" placeholder="Item" type="text"/></td><td><input class="item-quant" min="1" oninput="calcularEspacosOcupados()" type="number" value="1"/></td><td><input class="item-peso" oninput="calcularEspacosOcupados()" placeholder="0kg" type="text"/></td><td><input placeholder="$0" type="text"/></td></tr>
+</tbody>
+</table>
+<div class="inventario-footer">
+<div class="espacos-info">
+<div class="espacos-ocupados">
+<label>Espaços Ocupados</label>
+<input id="espacos-ocupados" readonly="" type="number" value="0"/>
+</div>
+<div class="espacos-limite">
+<label>Limite de Espaços</label>
+<input id="limite-espacos" readonly="" type="number" value="8"/>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div></section><section class="aba-conteudo" id="aba-amaldicoado"><div class="amaldicoado-container">
+
+<div class="amaldicoado-topo">
+
+<div class="cd-amaldicoado-box">
+<div class="cd-header">CD Amaldiçoado</div>
+<div class="cd-total" id="cd-amal-total">12</div>
+<div class="cd-detalhes">
+<div class="cd-linha">
+<span>Base</span>
+<span class="cd-valor">10</span>
+</div>
+<div class="cd-linha">
+<span>Atributo</span>
+<select id="cd-amal-attr" onchange="calcularCDAmaldicoado()">
+<option value="for">FOR</option>
+<option value="des">DES</option>
+<option value="con">CON</option>
+<option selected="" value="int">INT</option>
+<option value="sab">SAB</option>
+<option value="pre">PRE</option>
+</select>
+<span class="cd-valor" id="cd-amal-mod-valor">0</span>
+</div>
+<div class="cd-linha treino-sempre">
+<span>Treino</span>
+<span class="treino-badge">SEMPRE</span>
+<span class="cd-valor" id="cd-amal-treino-valor">2</span>
+</div>
+<div class="cd-linha">
+<span>Nível/2</span>
+<span class="cd-valor" id="cd-amal-nivel-valor">0</span>
+</div>
+<div class="cd-linha">
+<span>Outros</span>
+<input id="cd-amal-outros" oninput="calcularCDAmaldicoado()" type="number" value="0"/>
+</div>
+</div>
+</div>
+
+<div class="tecnica-amaldicoada-box">
+<div class="tecnica-header">
+<label>TÉCNICA AMALDIÇOADA</label>
+<input id="tecnica-nome" placeholder="Nome da Técnica" type="text"/>
+</div>
+<div class="tecnica-descricao">
+<label>DESCRIÇÃO</label>
+<textarea id="tecnica-descricao" placeholder="Descreva sua técnica amaldiçoada..."></textarea>
+</div>
+</div>
+
+<div class="contador-tecnicas-box">
+<label>FEITIÇOS CONHECIDOS</label>
+<input id="tecnicas-conhecidas" min="0" type="number" value="0"/>
+</div>
+</div>
+<div class="aptidoes-feiticos-wrapper">
+
+<div class="aptidoes-amaldicoadas-container">
+
+<div class="niveis-aptidao-box">
+<div class="nivel-aptidao-item">
+<label>AURA</label>
+<input max="10" min="0" type="number" value="0"/>
+</div>
+<div class="nivel-aptidao-item">
+<label>LEITURA</label>
+<input max="10" min="0" type="number" value="0"/>
+</div>
+<div class="nivel-aptidao-item">
+<label>BARREIRA</label>
+<input max="10" min="0" type="number" value="0"/>
+</div>
+<div class="nivel-aptidao-item">
+<label>DOMÍNIO</label>
+<input max="10" min="0" type="number" value="0"/>
+</div>
+<div class="nivel-aptidao-item">
+<label>REVERSA</label>
+<input max="10" min="0" type="number" value="0"/>
+</div>
+</div>
+
+<div class="aptidoes-lista" id="lista-aptidoes-amaldicoadas">
+
+<div class="aptidao-card">
+<div class="aptidao-header" onclick="toggleAptidaoAmaldicoada(this)">
+<input class="aptidao-nome" onclick="event.stopPropagation()" placeholder="Nome da Aptidão" type="text"/>
+<div class="aptidao-acoes">
+<button class="toggle-btn">▼</button>
+<button class="btn-remover-aptidao" onclick="removerAptidaoAmaldicoada(this); event.stopPropagation();">🗑️</button>
+</div>
+</div>
+<div class="aptidao-descricao" style="display: none;">
+<textarea placeholder="Descrição da aptidão amaldiçoada..."></textarea>
+</div>
+</div>
+
+<div class="aptidao-card">
+<div class="aptidao-header" onclick="toggleAptidaoAmaldicoada(this)">
+<input class="aptidao-nome" onclick="event.stopPropagation()" placeholder="Nome da Aptidão" type="text"/>
+<div class="aptidao-acoes">
+<button class="toggle-btn">▼</button>
+<button class="btn-remover-aptidao" onclick="removerAptidaoAmaldicoada(this); event.stopPropagation();">🗑️</button>
+</div>
+</div>
+<div class="aptidao-descricao" style="display: none;">
+<textarea placeholder="Descrição da aptidão amaldiçoada..."></textarea>
+</div>
+</div>
+
+<div class="aptidao-card">
+<div class="aptidao-header" onclick="toggleAptidaoAmaldicoada(this)">
+<input class="aptidao-nome" onclick="event.stopPropagation()" placeholder="Nome da Aptidão" type="text"/>
+<div class="aptidao-acoes">
+<button class="toggle-btn">▼</button>
+<button class="btn-remover-aptidao" onclick="removerAptidaoAmaldicoada(this); event.stopPropagation();">🗑️</button>
+</div>
+</div>
+<div class="aptidao-descricao" style="display: none;">
+<textarea placeholder="Descrição da aptidão amaldiçoada..."></textarea>
+</div>
+</div>
+
+<button class="btn-adicionar-aptidao" onclick="adicionarAptidaoAmaldicoada()">
+      ➕ Adicionar Aptidão Amaldiçoada
+    </button>
+</div>
+</div>
+
+<div class="feiticos-amaldicoados-container">
+
+<div class="nivel-feitico-grupo">
+<div class="nivel-feitico-header" onclick="toggleNivelFeitico(this)">
+<span class="nivel-feitico-titulo">FEITIÇOS NÍVEL 0</span>
+<span class="nivel-feitico-custo">[Custo 0]</span>
+<button class="toggle-btn-nivel">▼</button>
+</div>
+<div class="nivel-feitico-conteudo" style="display: none;">
+<div class="feiticos-lista" id="feiticos-nivel-0">
+<button class="btn-adicionar-feitico" onclick="adicionarFeitico('feiticos-nivel-0')">
+          ➕ Adicionar Feitiço
+        </button>
+</div>
+</div>
+</div>
+
+<div class="nivel-feitico-grupo">
+<div class="nivel-feitico-header" onclick="toggleNivelFeitico(this)">
+<span class="nivel-feitico-titulo">FEITIÇOS NÍVEL 1</span>
+<span class="nivel-feitico-custo">[Custo 2]</span>
+<button class="toggle-btn-nivel">▼</button>
+</div>
+<div class="nivel-feitico-conteudo" style="display: none;">
+<div class="feiticos-lista" id="feiticos-nivel-1">
+<button class="btn-adicionar-feitico" onclick="adicionarFeitico('feiticos-nivel-1')">
+          ➕ Adicionar Feitiço
+        </button>
+</div>
+</div>
+</div>
+
+<div class="nivel-feitico-grupo">
+<div class="nivel-feitico-header" onclick="toggleNivelFeitico(this)">
+<span class="nivel-feitico-titulo">FEITIÇOS NÍVEL 2</span>
+<span class="nivel-feitico-custo">[Custo 5]</span>
+<button class="toggle-btn-nivel">▼</button>
+</div>
+<div class="nivel-feitico-conteudo" style="display: none;">
+<div class="feiticos-lista" id="feiticos-nivel-2">
+<button class="btn-adicionar-feitico" onclick="adicionarFeitico('feiticos-nivel-2')">
+          ➕ Adicionar Feitiço
+        </button>
+</div>
+</div>
+</div>
+
+<div class="nivel-feitico-grupo">
+<div class="nivel-feitico-header" onclick="toggleNivelFeitico(this)">
+<span class="nivel-feitico-titulo">FEITIÇOS NÍVEL 3</span>
+<span class="nivel-feitico-custo">[Custo 8]</span>
+<button class="toggle-btn-nivel">▼</button>
+</div>
+<div class="nivel-feitico-conteudo" style="display: none;">
+<div class="feiticos-lista" id="feiticos-nivel-3">
+<button class="btn-adicionar-feitico" onclick="adicionarFeitico('feiticos-nivel-3')">
+          ➕ Adicionar Feitiço
+        </button>
+</div>
+</div>
+</div>
+
+<div class="nivel-feitico-grupo">
+<div class="nivel-feitico-header" onclick="toggleNivelFeitico(this)">
+<span class="nivel-feitico-titulo">FEITIÇOS NÍVEL 4</span>
+<span class="nivel-feitico-custo">[Custo 12]</span>
+<button class="toggle-btn-nivel">▼</button>
+</div>
+<div class="nivel-feitico-conteudo" style="display: none;">
+<div class="feiticos-lista" id="feiticos-nivel-4">
+<button class="btn-adicionar-feitico" onclick="adicionarFeitico('feiticos-nivel-4')">
+          ➕ Adicionar Feitiço
+        </button>
+</div>
+</div>
+</div>
+
+<div class="nivel-feitico-grupo">
+<div class="nivel-feitico-header" onclick="toggleNivelFeitico(this)">
+<span class="nivel-feitico-titulo">FEITIÇOS NÍVEL 5</span>
+<span class="nivel-feitico-custo">[Custo 20]</span>
+<button class="toggle-btn-nivel">▼</button>
+</div>
+<div class="nivel-feitico-conteudo" style="display: none;">
+<div class="feiticos-lista" id="feiticos-nivel-5">
+<button class="btn-adicionar-feitico" onclick="adicionarFeitico('feiticos-nivel-5')">
+          ➕ Adicionar Feitiço
+        </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="dominios-tecnicas-wrapper">
+
+<div class="dominio-card">
+<div class="dominio-header" onclick="toggleDominio(this)">
+<span class="dominio-titulo">EXPANSÃO DE DOMÍNIO</span>
+<button class="toggle-btn-dominio">▼</button>
+</div>
+<div class="dominio-conteudo" style="display: none;">
+<div class="dominio-campo">
+<label>NOME DA EXPANSÃO</label>
+<input placeholder="Nome da Expansão de Domínio" type="text"/>
+</div>
+<div class="dominio-campo">
+<label>TIPO DE EXPANSÃO</label>
+<input placeholder="Ex: Letal, Não-Letal" type="text"/>
+</div>
+<div class="dominio-campo">
+<label>DESCRIÇÃO DA EXPANSÃO</label>
+<textarea placeholder="Descrição detalhada da Expansão de Domínio..."></textarea>
+</div>
+</div>
+</div>
+
+<div class="tecnica-maxima-card">
+<div class="tecnica-maxima-header" onclick="toggleTecnicaMaxima(this)">
+<span class="tecnica-maxima-titulo">TÉCNICA MÁXIMA</span>
+<button class="toggle-btn-tecnica-maxima">▼</button>
+</div>
+<div class="tecnica-maxima-conteudo" style="display: none;">
+<div class="tecnica-maxima-campo">
+<label>NOME DA TÉCNICA</label>
+<input placeholder="Nome da Técnica Máxima" type="text"/>
+</div>
+<div class="tecnica-maxima-campo">
+<label>DESCRIÇÃO DA TÉCNICA MÁXIMA</label>
+<textarea placeholder="Descrição detalhada da Técnica Máxima..."></textarea>
+</div>
+</div>
+</div>
+</div>
+</div></section><section class="aba-conteudo" id="aba-invocacoes"><div class="topbar"><button class="rb" onclick="criarNovoCardInvocacao()" type="button">+ Adicionar nova invocação</button></div><div class="invocacoes-grid" id="invocacoes-container">
+</div></section><section class="aba-conteudo" id="aba-treinamentos"><div class="treinamentos-grid">
+<div class="card-treino">
+<div class="treino-header">Treino de Agilidade</div>
+<div class="treino-etapas">
+<div class="etapa-item">
+<span>1ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Seu movimento aumenta em 1,5 metros.</p></div>
+<div class="etapa-item">
+<span>2ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Você recebe um bônus de +2 em rolagens de Acrobacia.</p></div>
+<div class="etapa-item">
+<span>3ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Você recebe um bônus de +2 em rolagens de Iniciativa.</p></div>
+<div class="etapa-item">
+<span>4ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Você recebe um bônus de +2 em rolagens de Reflexos.</p></div>
+</div>
+<div class="treino-completo-titulo">Treinamento Completo</div>
+<div class="treino-descricao"><p>Com grande velocidade e agilidade, você se torna rápido e capaz de um nível superior de mobilidade e esquivas. Sua margem necessária para conseguir um sucesso crítico em um TR de Reflexos reduz em 2. Seu Deslocamento aumenta em 4,5 metros.</p></div>
+</div>
+<div class="card-treino">
+<div class="treino-header">Treino de Barreiras</div>
+<div class="treino-etapas">
+<div class="etapa-item">
+<span>1ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Os pontos de vida das paredes da sua Técnica de Barreira aumentam em 10.</p></div>
+<div class="etapa-item">
+<span>2ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Aumenta seu Nível de Aptidão em Barreiras em +1.</p></div>
+<div class="etapa-item">
+<span>3ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Os pontos de vida das paredes da sua Técnica de Barreira aumentam em 10.</p></div>
+<div class="etapa-item">
+<span>4ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Ao utilizar Técnicas de Barreira, o máximo de paredes que você pode criar aumenta em 2.</p></div>
+</div>
+<div class="treino-completo-titulo">Treinamento Completo</div>
+<div class="treino-descricao"><p>Toda parede que você criar com Técnicas de Barreira recebe RD igual ao seu Nível de Aptidão em Barreiras.</p></div>
+</div>
+<div class="card-treino">
+<div class="treino-header">Treino de Compreensão</div>
+<div class="treino-etapas">
+<div class="etapa-item">
+<span>1ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Seu máximo de energia amaldiçoada aumenta em 2.</p></div>
+<div class="etapa-item">
+<span>2ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Você recebe um bônus de +1 em rolagens de Feitiçaria e Ocultismo.</p></div>
+<div class="etapa-item">
+<span>3ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Seu máximo de energia amaldiçoada aumenta em 3.</p></div>
+<div class="etapa-item">
+<span>4ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Você recebe um bônus de +2 em rolagens de Feitiçaria e Ocultismo.</p></div>
+</div>
+<div class="treino-completo-titulo">Treinamento Completo</div>
+<div class="treino-descricao"><p>Você chega muito perto de compreender profundamente a energia amaldiçoada, tornando-se familiar com ela e entendendo melhor uma parte dela. Você aumenta um nível de aptidão a sua escolha em 1.</p></div>
+</div>
+<div class="card-treino">
+<div class="treino-header">Controle de Energia</div>
+<div class="treino-etapas">
+<div class="etapa-item">
+<span>1ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Seu máximo de energia amaldiçoada aumenta em 2.</p></div>
+<div class="etapa-item">
+<span>2ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Quando uma cena de combate iniciar, você recebe 4 pontos de energia amaldiçoada temporários.</p></div>
+<div class="etapa-item">
+<span>3ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Seu máximo de energia amaldiçoada aumenta em 3.</p></div>
+<div class="etapa-item">
+<span>4ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Seu Nível de Aptidão em Controle e Leitura aumenta em 1.</p></div>
+</div>
+<div class="treino-completo-titulo">Treinamento Completo</div>
+<div class="treino-descricao"><p>Em uma situação de combate, imerso no fervor da batalha, você consegue gerar energia: durante uma cena de combate, no começo de toda rodada, você ganha PE Temporário igual a metade do seu bônus de maestria.</p></div>
+</div>
+<div class="card-treino">
+<div class="treino-header">Treino de Domínios</div>
+<div class="treino-etapas">
+<div class="etapa-item">
+<span>1ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Você recebe um bônus de +1  em rolagens para confrontos e contestações de expansões.</p></div>
+<div class="etapa-item">
+<span>2ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">A área da sua Expansão de Domínio aumenta em 3 metros.</p></div>
+<div class="etapa-item">
+<span>3ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Você recebe um bônus de +1 em rolagens para confrontos e contestações de expansões.</p></div>
+<div class="etapa-item">
+<span>4ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Você pode colocar um efeito adicional em sua expansão de domínio.</p></div>
+</div>
+<div class="treino-completo-titulo">Treinamento Completo</div>
+<div class="treino-descricao"><p>Você se torna um mestre das expansões, entendo como conseguir a moldar perfeitamente diante a sua vontade e necessidade do momento. Você recebe a aptidão amaldiçoada Modificação Completa.</p></div>
+</div>
+<div class="card-treino">
+<div class="treino-header">Energia Reversa</div>
+<div class="treino-etapas">
+<div class="etapa-item">
+<span>1ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">A quantidade de pontos de energia reversa que você pode gastar em Aptidões de Energia Reversa aumenta em 1.</p></div>
+<div class="etapa-item">
+<span>2ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Seu Nível de Aptidão em Energia Reversa aumenta em 1.</p></div>
+<div class="etapa-item">
+<span>3ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">O custo para regenerar um membro ou ferida interna com Regeneração Aprimorada é reduzido em 2 pontos de energia reversa.</p></div>
+<div class="etapa-item">
+<span>4ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Você também pode usar Fluxo Constante para regenerar membros, ao invés de apenas se curar.</p></div>
+</div>
+<div class="treino-completo-titulo">Treinamento Completo</div>
+<div class="treino-descricao"><p>Você pode usar a aptidão amaldiçoada Regeneração Aprimorada para curar sua exaustão de técnica após usar expansão de domínio, reduzindo em um turno para 2 pontos de energia reversa gastos.</p></div>
+</div>
+<div class="card-treino">
+<div class="treino-header">Treino de Luta</div>
+<div class="treino-etapas">
+<div class="etapa-item">
+<span>1ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">O dano de seus ataques desarmados aumenta em 1 nível.</p></div>
+<div class="etapa-item">
+<span>2ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Você recebe +2 em sua Defesa e em rolagens para as ações Agarrar, Derrubar e Empurrar.</p></div>
+<div class="etapa-item">
+<span>3ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">O dano de seus ataques desarmados aumenta em 1 nível.</p></div>
+<div class="etapa-item">
+<span>4ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">O dano de seus ataques desarmados aumenta em 2 níveis.</p></div>
+</div>
+<div class="treino-completo-titulo">Treinamento Completo</div>
+<div class="treino-descricao"><p>Você recebe acesso ao efeito de crítico de ataques desarmados (pugilato). Além disso, você pode, uma vez por rodada, escolher realizar uma rolagem de Luta com vantagem, seja ela para um ataque ou para uma manobra.</p></div>
+</div>
+<div class="card-treino">
+<div class="treino-header">Manejo de Arma</div>
+<div class="treino-etapas">
+<div class="etapa-item">
+<span>1ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Escolha uma arma: você recebe maestria nela. Caso já possua, adicione +2 em rolagens de dano com ela.</p></div>
+<div class="etapa-item">
+<span>2ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Você recebe um bônus de +1 em jogadas de ataque com a arma escolhida.</p></div>
+<div class="etapa-item">
+<span>3ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Enquanto estiver manejando a arma escolhida, você recebe acesso ao efeito crítico dela.</p></div>
+<div class="etapa-item">
+<span>4ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Você recebe +1 em rolagens de ataque e +2 em rolagens de dano com a arma escolhida.</p></div>
+</div>
+<div class="treino-completo-titulo">Treinamento Completo</div>
+<div class="treino-descricao"><p>Enquanto estiver manejando a arma escolhida, ela recebe uma propriedade de ferramenta amaldiçoada adicional.</p></div>
+</div>
+<div class="card-treino">
+<div class="treino-header">Treino de Perícia</div>
+<div class="treino-etapas">
+<div class="etapa-item">
+<span>1ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Escolha uma perícia: você recebe maestria nela. Caso já possua, adicione +1 em testes de perícia usando-a.</p></div>
+<div class="etapa-item">
+<span>2ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Duas vezes por descanso, você pode escolher realizar um teste da perícia escolhida para o treinamento com vantagem.</p></div>
+<div class="etapa-item">
+<span>3ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Você se torna especialista na perícia escolhida. Caso já seja, adicione +2 em testes de perícia usando-a.</p></div>
+<div class="etapa-item">
+<span>4ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Uma vez por cena, você pode escolher obter um sucesso garantido em um teste da perícia escolhida, desde que não seja um teste oposto.</p></div>
+</div>
+<div class="treino-completo-titulo">Treinamento Completo</div>
+<div class="treino-descricao"><p>Caso realize um teste da perícia escolhida e obtenha um resultado menor do que 5 no d20, você pode o rolar novamente e manter o melhor resultado.</p></div>
+</div>
+<div class="card-treino">
+<div class="treino-header">Potencial Físico</div>
+<div class="treino-etapas">
+<div class="etapa-item">
+<span>1ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Seu máximo de pontos de vigor aumenta em 2.</p></div>
+<div class="etapa-item">
+<span>2ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Você recebe 2 pontos de atributo para distribuir entre seus atributos físicos, podendo superar o seu limite atual neles.</p></div>
+<div class="etapa-item">
+<span>3ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Seu máximo de pontos de vigor aumenta em 3.</p></div>
+<div class="etapa-item">
+<span>4ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Você recebe uma Dádiva do Céu adicional.</p></div>
+</div>
+<div class="treino-completo-titulo">Treinamento Completo</div>
+<div class="treino-descricao"><p>Durante uma cena de combate, no começo de toda rodada, você recupera uma quantidade de pontos de vigor igual a metade do seu bônus de maestria.</p></div>
+</div>
+<div class="card-treino">
+<div class="treino-header">Treino de Resistência</div>
+<div class="treino-etapas">
+<div class="etapa-item">
+<span>1ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Seus pontos de vida máximos aumentam em 4.</p></div>
+<div class="etapa-item">
+<span>2ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Sua quantidade de dados de vida disponíveis por descanso aumenta em 2.</p></div>
+<div class="etapa-item">
+<span>3ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Recebe um bônus de +2 em rolagens de Fortitude.</p></div>
+<div class="etapa-item">
+<span>4ª Etapa</span><input type="checkbox"/>
+<p class="etapa-desc">Seus pontos de vida máximos aumentam em 6.</p></div>
+</div>
+<div class="treino-completo-titulo">Treinamento Completo</div>
+<div class="treino-descricao"><p>Sua margem necessária para conseguir um sucesso crítico em um TR de Fortitude reduz em 2. Uma vez por cena, você ignora a primeira falha em testes de morte. Seus pontos de vida máximos aumentam em mais 10.</p></div>
+</div>
+</div></section><section class="aba-conteudo" id="aba-dados"><div class="grid"><div class="card s12"><h2>Expressão rápida</h2><div class="row"><div style="flex:1 1 240px"><label>Digite a rolagem (ex.: 1d20+10, 3d10, 2d6+1d4+3)</label><input id="qexp" placeholder="1d20+10"></div><button class="rb" onclick="quick()">🎲 Rolar expressão</button></div><div class="res" id="qres"></div></div>
+
+<div class="card s7"><h2>Rolador de dados livre</h2>
+<label>Dados (use + e − para montar o que vai rolar)</label>
+<div class="free-dice" id="freeDice"></div>
+<div class="row" style="margin-top:8px"><div><label>Dado personalizado (nº de lados)</label><input id="freeCustom" type="number" min="2" max="1000" placeholder="Ex.: 3, 30, 50"></div><button type="button" onclick="freeAddCustom()">+ Adicionar</button></div>
+<div class="f" style="margin-top:12px">
+<div><label>Resultado dos dados</label><select id="freeMode"><option value="sum">Soma dos dados</option><option value="max">Maior dado</option><option value="min">Menor dado</option></select></div>
+<div><label>Operação com o valor</label><select id="freeOp"><option value="+">Somar (+)</option><option value="-">Subtrair (−)</option><option value="*">Multiplicar (×)</option></select></div>
+<div><label>Valor</label><input id="freeMod" type="number" step="1" placeholder="Opcional"></div>
+</div>
+<div class="goodnote" id="freeFormula" style="margin-top:12px">Nenhum dado selecionado. Use + para acrescentar dados.</div>
+<div class="row" style="margin-top:12px"><button type="button" class="rb" onclick="freeRoll()">🎲 Rolar</button><button type="button" onclick="freePreset('d20')">1d20</button><button type="button" onclick="freePreset('adv')">Vantagem</button><button type="button" onclick="freePreset('dis')">Desvantagem</button><button type="button" class="x" onclick="freeClear()">Limpar dados</button></div>
+<div class="dice-result" id="freeResult">Aguardando rolagem…</div>
+<div class="fd-list" id="freeBreak"></div>
+<div class="hint">Soma: soma todos os dados. Maior/Menor: fica só com um dado (os outros aparecem riscados). O valor é aplicado depois — por exemplo, “maior dado × 2”. Vantagem = 2d20 pegando o maior; Desvantagem = 2d20 pegando o menor. Multiplicações com decimais arredondam para baixo.</div>
+</div>
+<div class="card s5"><h2>Histórico <button type="button" class="rb" onclick="freeClearHistory()">Limpar</button></h2><div id="freeHistory" class="roll-history" style="max-height:520px"><span class="hint">Nenhuma rolagem ainda.</span></div></div>
+</div></section></main><div id="toast"></div>
+<script>
+let carregando = false, pronto = false;
+function calcularModificador(attr) {
+    const valorElem = document.getElementById(attr + '-valor');
+    const valor = valorElem ? parseInt(valorElem.value) : 10;
+    
+    const mod = Math.floor((valor - 10) / 2);
+    const modElem = document.getElementById(attr + '-mod');
+    
+    if (modElem) {
+        modElem.innerText = (mod >= 0 ? "+" : "") + mod;
+    }
+    
+    atualizarTudo();
+}
+
+function calcularPericia(pericia, attr) {
+  const nivel = parseInt(document.getElementById('nivel-valor').value) || 1;
+  
+  const modElem = document.getElementById(attr + '-mod');
+  const modAtributo = modElem ? parseInt(modElem.innerText.replace('+', '')) : 0;
+  
+  const outros = parseInt(document.getElementById(pericia + '-outros')?.value) || 0;
+  
+  const bonusTreinoBase = 1 + Math.ceil(nivel / 4);
+  let bonusFinalTreino = 0;
+  
+  const treinado = document.getElementById(pericia + '-treino')?.checked;
+  const mestre = document.getElementById(pericia + '-mestre')?.checked;
+
+  if (mestre) {
+    bonusFinalTreino = Math.floor(bonusTreinoBase * 1.5);
+  } else if (treinado) {
+    bonusFinalTreino = bonusTreinoBase;
+  }
+
+  const metadeNivel = Math.floor(nivel / 2);
+  const total = modAtributo + bonusFinalTreino + metadeNivel + outros;
+
+  const totalElem = document.getElementById(pericia + '-total');
+  if (totalElem) {
+    totalElem.innerText = (total >= 0 ? "+" : "") + total;
+  }
+}
+
+function calcularResistencia(res, attr) {
+  const treinoElem = document.getElementById(res + '-treino');
+  const mestreElem = document.getElementById(res + '-mestre');
+  const totalElem = document.getElementById(res + '-total');
+
+  if (!treinoElem || !mestreElem || !totalElem) return;
+
+  const nivel = parseInt(document.getElementById('nivel-valor').value) || 1;
+  const modElem = document.getElementById(attr + '-mod');
+  const modAtributo = modElem ? parseInt(modElem.innerText.replace('+', '')) : 0;
+  const outros = parseInt(document.getElementById(res + '-outros')?.value) || 0;
+
+  const bonusTreinoBase = 1 + Math.ceil(nivel / 4);
+  let bonusFinalTreino = 0;
+
+  if (mestreElem.checked) {
+    bonusFinalTreino = Math.floor(bonusTreinoBase * 1.5);
+  } else if (treinoElem.checked) {
+    bonusFinalTreino = bonusTreinoBase;
+  }
+
+  const metadeNivel = Math.floor(nivel / 2);
+  const total = modAtributo + metadeNivel + bonusFinalTreino + outros;
+
+  totalElem.innerText = (total >= 0 ? "+" : "") + total;
+}
+
+function calcularDefesa() {
+  const nivelElem = document.getElementById('nivel-valor');
+  const nivel = nivelElem ? parseInt(nivelElem.value) : 1;
+  
+  const modDesElem = document.getElementById('des-mod');
+  const modDes = modDesElem ? parseInt(modDesElem.innerText.replace('+', '')) : 0;
+  
+  const equipoElem = document.getElementById('def-equipo');
+  const outrosElem = document.getElementById('def-outros');
+  const equipo = equipoElem ? parseInt(equipoElem.value) || 0 : 0;
+  const outros = outrosElem ? parseInt(outrosElem.value) || 0 : 0;
+  
+  const metadeNivel = Math.floor(nivel / 2);
+  const baseDefesa = 10 + metadeNivel + modDes;
+  const totalDefesa = baseDefesa + equipo + outros;
+  
+  const totalDisplay = document.getElementById('defesa-total');
+  if (totalDisplay) {
+    totalDisplay.innerText = totalDefesa;
+  }
+  
+  const formulaDisplay = document.getElementById('defesa-formula');
+  if (formulaDisplay) {
+    formulaDisplay.innerText = `10 + ${metadeNivel} (Nível) + ${modDes} (DES)`;
+  }
+}
+
+function calcularAtenção() {
+  const pcpTotalElem = document.getElementById('pcp-total');
+  const pcpBonus = pcpTotalElem ? parseInt(pcpTotalElem.innerText) || 0 : 0;
+  const outros = parseInt(document.getElementById('atencao-outros').value) || 0;
+  
+  const total = 10 + pcpBonus + outros;
+  document.getElementById('atencao-total').innerText = total;
+}
+
+function calcularIniciativa() {
+  const modDesElem = document.getElementById('des-mod');
+  const modDes = modDesElem ? parseInt(modDesElem.innerText.replace('+', '')) : 0;
+  const outros = parseInt(document.getElementById('iniciativa-outros').value) || 0;
+  
+  const total = modDes + outros;
+  document.getElementById('iniciativa-total').innerText = (total >= 0 ? "+" : "") + total;
+}
+
+function atualizarTudo() {
+    const nivelElem = document.getElementById('nivel-valor');
+    if (!nivelElem) return; 
+
+    const atributos = ['for', 'des', 'con', 'int', 'sab', 'pre'];
+    atributos.forEach(attr => {
+        const valor = parseInt(document.getElementById(attr + '-valor').value) || 0;
+        const mod = Math.floor((valor - 10) / 2);
+        const modElem = document.getElementById(attr + '-mod');
+        if (modElem) modElem.innerText = (mod >= 0 ? "+" : "") + mod;
+    });
+
+    const listaPericias = [
+        {p: 'atl', a: 'for'}, {p: 'acr', a: 'des'}, {p: 'furt', a: 'des'},
+        {p: 'prs', a: 'des'}, {p: 'fei', a: 'int'}, {p: 'his', a: 'int'}, {p: 'inves', a: 'int'}, {p: 'ofi1', a: 'int'}, {p: 'ofi2', a: 'int'},
+        {p: 'tec', a: 'int'}, {p: 'dir', a: 'sab'}, {p: 'intu', a: 'sab'},
+        {p: 'med', a: 'sab'}, {p: 'ocu', a: 'sab'}, {p: 'pcp', a: 'sab'},
+        {p: 'scia', a: 'sab'}, {p: 'eng', a: 'pre'}, {p: 'inti', a: 'pre'},
+        {p: 'pce', a: 'pre'}, {p: 'pao', a: 'pre'}
+    ];
+
+    listaPericias.forEach(item => {
+        if(document.getElementById(item.p + '-total')) {
+            calcularPericia(item.p, item.a);
+        }
+    });
+
+    calcularAtaque('cac');
+    calcularAtaque('dist');
+    calcularAtaque('amal');
+
+    calcularDefesa();
+    calcularIniciativa();
+    calcularAtenção();
+    calcularResistencia('ast', 'int');
+    calcularResistencia('fort', 'con');
+    calcularResistencia('refl', 'des');
+    calcularResistencia('vont', 'sab');
+    calcularResistencia('intg-res', 'con');
+    calcularCDEspecializacao();
+    calcularCDAmaldicoado();
+    
+    try {
+        calcularLimiteEspacos();
+    } catch(e) { console.log("Erro em cálculos secundários."); }
+
+    try {
+        recalcularTodasPericiasInv();
+    } catch(e) { 
+        console.log("Aba de invocações ainda não carregada."); 
+    }
+}
+
+function calcularAtaque(tipo) {
+  const nivelElem = document.getElementById("nivel-valor");
+  const nivel = nivelElem ? parseInt(nivelElem.value) : 1;
+
+  const attrSelect = document.getElementById(tipo + "-attr");
+  const attr = attrSelect ? attrSelect.value : "for";
+
+  const modElem = document.getElementById(attr + "-mod");
+  const modAtributo = modElem ? parseInt(modElem.innerText.replace("+", "")) : 0;
+
+  const treinado = document.getElementById(tipo + "-treino").checked;
+  const outrosElem = document.getElementById(tipo + "-outros");
+  const outros = outrosElem ? parseInt(outrosElem.value) || 0 : 0;
+
+  const bonusTreinoBase = 1 + Math.ceil(nivel / 4);
+  const bonusTreino = treinado ? bonusTreinoBase : 0;
+
+  const metadeNivel = Math.floor(nivel / 2);
+
+  const totalFinal = modAtributo + bonusTreino + metadeNivel + outros;
+
+  const totalElem = document.getElementById(tipo + "-total");
+  if (totalElem) {
+    totalElem.innerText = (totalFinal >= 0 ? "+" : "") + totalFinal;
+  }
+}
+
+window.onload = function() {
+    atualizarTudo();
+    calcularAtaque("cac");
+    calcularAtaque("dist");
+    calcularAtaque("amal");
+    calcularLimiteEspacos();
+    calcularCDEspecializacao();
+    calcularCDAmaldicoado();
+};
+
+function formatarDeslocamento() {
+  const campoMetros = document.getElementById("desloc-valor");
+  const campoQuadrados = document.getElementById("desloc-quadrados");
+  if (!campoMetros || !campoQuadrados) return;
+
+  let valorOriginal = campoMetros.value;
+  let apenasNumeros = valorOriginal.replace(/[^0-9]/g, "");
+
+  if (apenasNumeros === "") {
+    campoMetros.value = "";
+    campoQuadrados.value = "";
+    return;
+  }
+
+  let metros = parseFloat(apenasNumeros);
+  let quadrados = Math.floor(metros / 1.5);
+
+  campoMetros.value = apenasNumeros + "m"; 
+  campoQuadrados.value = quadrados + "□";
+}
+
+function mostrarAba(nome) {
+  const abas = ["pericias", "habilidades", "registro", "amaldicoado", "invocacoes", "treinamentos", "dados"];
+
+  abas.forEach(aba => {
+    const elementoAba = document.getElementById("aba-" + aba);
+    const botaoAba = document.getElementById("btn-" + aba);
+    
+    if (elementoAba) elementoAba.style.display = "none";
+    if (botaoAba) botaoAba.classList.remove("ativo");
+  });
+
+  const abaAlvo = document.getElementById("aba-" + nome);
+  const btnAlvo = document.getElementById("btn-" + nome);
+  
+  if (abaAlvo) abaAlvo.style.display = "block";
+  if (btnAlvo) btnAlvo.classList.add("ativo");
+}
+
+mostrarAba("pericias");
+
+// ===== UPLOAD DE IMAGEM DE APARÊNCIA =====
+document.getElementById('upload-aparencia').addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  
+  if (file && file.type.startsWith('image/')) {
+    const reader = new FileReader();
+    
+    reader.onload = function(event) {
+      const img = document.getElementById('imagem-personagem');
+      const placeholder = document.getElementById('placeholder-texto');
+      const btnRemover = document.getElementById('btn-remover-imagem');
+      
+      img.src = event.target.result;
+      img.style.display = 'block';
+      placeholder.style.display = 'none';
+      btnRemover.style.display = 'inline-block';
+    };
+    
+    reader.readAsDataURL(file);
+  }
+});
+
+document.getElementById('btn-remover-imagem').addEventListener('click', function() {
+  const img = document.getElementById('imagem-personagem');
+  const placeholder = document.getElementById('placeholder-texto');
+  const inputFile = document.getElementById('upload-aparencia');
+  const btnRemover = document.getElementById('btn-remover-imagem');
+  
+  img.src = '';
+  img.style.display = 'none';
+  placeholder.style.display = 'flex';
+  btnRemover.style.display = 'none';
+  inputFile.value = '';
+});
+
+// ===== CÁLCULO DE ESPAÇOS OCUPADOS =====
+function calcularEspacosOcupados() {
+  const linhas = document.querySelectorAll('.tabela-inventario tbody tr');
+  let totalEspacos = 0;
+  
+  linhas.forEach(linha => {
+    const quantInput = linha.querySelector('.item-quant');
+    const pesoInput = linha.querySelector('.item-peso');
+    
+    if (quantInput && pesoInput) {
+      const quantidade = parseInt(quantInput.value) || 0;
+      const pesoTexto = pesoInput.value;
+      const peso = parseFloat(pesoTexto.replace(/[^\d.,]/g, '').replace(',', '.')) || 0;
+      totalEspacos += quantidade * peso;
+    }
+  });
+  
+  const espacosOcupados = document.getElementById('espacos-ocupados');
+  if (espacosOcupados) {
+    espacosOcupados.value = totalEspacos.toFixed(1);
+  }
+}
+
+window.addEventListener('load', function() {
+  calcularEspacosOcupados();
+});
+
+// ===== CÁLCULO DO LIMITE DE ESPAÇOS =====
+function calcularLimiteEspacos() {
+  const modForElem = document.getElementById('for-mod');
+  const modFor = modForElem ? parseInt(modForElem.innerText.replace('+', '')) : 0;
+  const limite = Math.max(8, 8 + (2 * modFor));
+  
+  const limiteElem = document.getElementById('limite-espacos');
+  if (limiteElem) {
+    limiteElem.value = limite;
+  }
+}
+
+// ===== CÁLCULO DO CD DE ESPECIALIZAÇÃO =====
+function calcularCDEspecializacao() {
+  const nivelElem = document.getElementById('nivel-valor');
+  const nivel = nivelElem ? parseInt(nivelElem.value) : 1;
+  
+  const attrSelect = document.getElementById('cd-espec-attr');
+  const attr = attrSelect ? attrSelect.value : 'int';
+  
+  const modElem = document.getElementById(attr + '-mod');
+  const modAtributo = modElem ? parseInt(modElem.innerText.replace('+', '')) : 0;
+  
+  const treinoElem = document.getElementById('cd-espec-treino');
+  const treinado = treinoElem ? treinoElem.checked : false;
+  
+  const bonusTreinoBase = 1 + Math.ceil(nivel / 4);
+  const bonusTreino = treinado ? bonusTreinoBase : 0;
+  
+  const outrosElem = document.getElementById('cd-espec-outros');
+  const outros = outrosElem ? parseInt(outrosElem.value) || 0 : 0;
+  
+  const metadeNivel = Math.floor(nivel / 2);
+  const total = 10 + modAtributo + bonusTreino + metadeNivel + outros;
+  
+  const totalDisplay = document.getElementById('cd-espec-total');
+  if (totalDisplay) totalDisplay.innerText = total;
+
+  const modDisplay = document.getElementById('cd-espec-mod-valor');
+  if (modDisplay) modDisplay.innerText = (modAtributo >= 0 ? '+' : '') + modAtributo;
+
+  const treinoDisplay = document.getElementById('cd-espec-treino-valor');
+  if (treinoDisplay) treinoDisplay.innerText = bonusTreino;
+
+  const nivelDisplay = document.getElementById('cd-espec-nivel-valor');
+  if (nivelDisplay) nivelDisplay.innerText = metadeNivel;
+}
+
+// ===== TOGGLE DESCRIÇÃO DA HABILIDADE =====
+function toggleHabilidade(header) {
+  const card = header.parentElement;
+  const descricao = card.querySelector('.habilidade-descricao');
+  const btn = header.querySelector('.toggle-btn');
+  
+  if (descricao.style.display === 'none' || descricao.style.display === '') {
+    descricao.style.display = 'block';
+    btn.classList.add('rotated');
+  } else {
+    descricao.style.display = 'none';
+    btn.classList.remove('rotated');
+  }
+}
+
+// ===== ADICIONAR NOVA HABILIDADE =====
+function adicionarHabilidade() {
+  const lista = document.getElementById('lista-habilidades');
+  const botao = lista.querySelector('.btn-adicionar-habilidade');
+  
+  const novaHabilidade = document.createElement('div');
+  novaHabilidade.className = 'habilidade-card';
+  novaHabilidade.innerHTML = `
+    <div class="habilidade-header" onclick="toggleHabilidade(this)">
+      <div class="habilidade-info-top">
+        <input type="text" class="habilidade-nome" placeholder="Nome da Habilidade" onclick="event.stopPropagation()">
+        <div class="habilidade-usos">
+          <label>Atual</label>
+          <input type="number" min="0" value="0" onclick="event.stopPropagation()">
+          <span>/</span>
+          <label>Máx.</label>
+          <input type="number" min="0" value="0" onclick="event.stopPropagation()">
+        </div>
+      </div>
+      <div class="habilidade-acoes">
+        <button class="toggle-btn">▼</button>
+        <button class="btn-remover-habilidade" onclick="removerHabilidade(this); event.stopPropagation();">🗑️</button>
+      </div>
+    </div>
+    <div class="habilidade-descricao" style="display: none;">
+      <textarea placeholder="Descrição da habilidade..."></textarea>
+    </div>
+  `;
+  
+  lista.insertBefore(novaHabilidade, botao);
+  
+  const inputNome = novaHabilidade.querySelector('.habilidade-nome');
+  if (!carregando) inputNome.focus();
+}
+
+// ===== REMOVER HABILIDADE =====
+function removerHabilidade(botao) {
+  const card = botao.closest('.habilidade-card');
+  if (confirm('Deseja realmente remover esta habilidade?')) {
+    card.remove();
+  }
+}
+
+// ===== CÁLCULO DO CD AMALDIÇOADO =====
+function calcularCDAmaldicoado() {
+  const nivel = parseInt(document.getElementById('nivel-valor').value) || 1;
+  
+  const attrSelect = document.getElementById('cd-amal-attr');
+  const attr = attrSelect ? attrSelect.value : 'int';
+  
+  const modElem = document.getElementById(attr + '-mod');
+  const modAtributo = modElem ? parseInt(modElem.innerText.replace('+', '')) : 0;
+  
+  const bonusTreinoBase = 1 + Math.ceil(nivel / 4);
+  
+  const outros = parseInt(document.getElementById('cd-amal-outros').value) || 0;
+  
+  const metadeNivel = Math.floor(nivel / 2);
+  const total = 10 + modAtributo + bonusTreinoBase + metadeNivel + outros;
+  
+  document.getElementById('cd-amal-total').innerText = total;
+  document.getElementById('cd-amal-mod-valor').innerText = modAtributo >= 0 ? '+' + modAtributo : modAtributo;
+  document.getElementById('cd-amal-treino-valor').innerText = bonusTreinoBase;
+  document.getElementById('cd-amal-nivel-valor').innerText = metadeNivel;
+}
+
+// ===== TOGGLE APTIDÃO AMALDIÇOADA =====
+function toggleAptidaoAmaldicoada(header) {
+  const card = header.parentElement;
+  const descricao = card.querySelector('.aptidao-descricao');
+  const btn = header.querySelector('.toggle-btn');
+  
+  if (descricao.style.display === 'none' || descricao.style.display === '') {
+    descricao.style.display = 'block';
+    btn.classList.add('rotated');
+  } else {
+    descricao.style.display = 'none';
+    btn.classList.remove('rotated');
+  }
+}
+
+// ===== ADICIONAR NOVA APTIDÃO AMALDIÇOADA =====
+function adicionarAptidaoAmaldicoada() {
+  const lista = document.getElementById('lista-aptidoes-amaldicoadas');
+  const botao = lista.querySelector('.btn-adicionar-aptidao');
+  
+  const novaAptidao = document.createElement('div');
+  novaAptidao.className = 'aptidao-card';
+  novaAptidao.innerHTML = `
+    <div class="aptidao-header" onclick="toggleAptidaoAmaldicoada(this)">
+      <input type="text" class="aptidao-nome" placeholder="Nome da Aptidão" onclick="event.stopPropagation()">
+      <div class="aptidao-acoes">
+        <button class="toggle-btn">▼</button>
+        <button class="btn-remover-aptidao" onclick="removerAptidaoAmaldicoada(this); event.stopPropagation();">🗑️</button>
+      </div>
+    </div>
+    <div class="aptidao-descricao" style="display: none;">
+      <textarea placeholder="Descrição da aptidão amaldiçoada..."></textarea>
+    </div>
+  `;
+  
+  lista.insertBefore(novaAptidao, botao);
+  
+  const inputNome = novaAptidao.querySelector('.aptidao-nome');
+  if (!carregando) inputNome.focus();
+}
+
+// ===== REMOVER APTIDÃO AMALDIÇOADA =====
+function removerAptidaoAmaldicoada(botao) {
+  const card = botao.closest('.aptidao-card');
+  if (confirm('Deseja realmente remover esta aptidão?')) {
+    card.remove();
+  }
+}
+
+// ===== TOGGLE NÍVEL DE FEITIÇO =====
+function toggleNivelFeitico(header) {
+  const grupo = header.parentElement;
+  const conteudo = grupo.querySelector('.nivel-feitico-conteudo');
+  const btn = header.querySelector('.toggle-btn-nivel');
+  
+  if (conteudo.style.display === 'none' || conteudo.style.display === '') {
+    conteudo.style.display = 'block';
+    btn.classList.add('rotated');
+  } else {
+    conteudo.style.display = 'none';
+    btn.classList.remove('rotated');
+  }
+}
+
+// ===== TOGGLE FEITIÇO INDIVIDUAL =====
+function toggleFeitico(header) {
+  const card = header.parentElement;
+  const detalhes = card.querySelector('.feitico-detalhes');
+  const btn = header.querySelector('.toggle-btn-feitico');
+  
+  if (detalhes.style.display === 'none' || detalhes.style.display === '') {
+    detalhes.style.display = 'block';
+    btn.classList.add('rotated');
+  } else {
+    detalhes.style.display = 'none';
+    btn.classList.remove('rotated');
+  }
+}
+
+// ===== ADICIONAR NOVO FEITIÇO =====
+function adicionarFeitico(listaId) {
+  const lista = document.getElementById(listaId);
+  const botao = lista.querySelector('.btn-adicionar-feitico');
+  
+  const novoFeitico = document.createElement('div');
+  novoFeitico.className = 'feitico-card';
+  novoFeitico.innerHTML = `
+    <div class="feitico-header" onclick="toggleFeitico(this)">
+      <div class="feitico-info-top">
+        <input type="text" class="feitico-nome" placeholder="Nome do Feitiço" onclick="event.stopPropagation()">
+      </div>
+      <div class="feitico-acoes">
+        <button class="toggle-btn-feitico">▼</button>
+        <button class="btn-remover-feitico" onclick="removerFeitico(this); event.stopPropagation();">🗑️</button>
+      </div>
+    </div>
+    <div class="feitico-detalhes" style="display: none;">
+      <div class="feitico-campos-linha">
+        <div class="feitico-campo">
+          <label>Conjuração</label>
+          <input type="text" placeholder="Ex: 1 ação">
+        </div>
+        <div class="feitico-campo">
+          <label>Alcance</label>
+          <input type="text" placeholder="Ex: 9m">
+        </div>
+      </div>
+      <div class="feitico-campos-linha">
+        <div class="feitico-campo">
+          <label>Alvo</label>
+          <input type="text" placeholder="Ex: 1 criatura">
+        </div>
+        <div class="feitico-campo">
+          <label>Duração</label>
+          <input type="text" placeholder="Ex: Instantânea">
+        </div>
+      </div>
+      <div class="feitico-campo">
+        <label>Descrição</label>
+        <textarea placeholder="Descrição do feitiço..."></textarea>
+      </div>
+      <div class="feitico-rolagem">
+        <div><label>Acerto</label><input type="text" class="f-acerto" placeholder="Ex: +7"></div>
+        <div><label>Dano</label><input type="text" class="f-dano" placeholder="Ex: 3d8+4"></div>
+        <button type="button" class="rb" data-feit="rolar">🎲 Rolar</button>
+        <button type="button" data-feit="conjurar">Conjurar (gasta PE)</button>
+      </div>
+    </div>
+  `;
+  
+  lista.insertBefore(novoFeitico, botao);
+  
+  const inputNome = novoFeitico.querySelector('.feitico-nome');
+  if (!carregando) inputNome.focus();
+}
+
+// ===== REMOVER FEITIÇO =====
+function removerFeitico(botao) {
+  const card = botao.closest('.feitico-card');
+  if (confirm('Deseja realmente remover este feitiço?')) {
+    card.remove();
+  }
+}
+
+// ===== TOGGLE EXPANSÃO DE DOMÍNIO =====
+function toggleDominio(header) {
+  const card = header.parentElement;
+  const conteudo = card.querySelector('.dominio-conteudo');
+  const btn = header.querySelector('.toggle-btn-dominio');
+  
+  if (conteudo.style.display === 'none' || conteudo.style.display === '') {
+    conteudo.style.display = 'flex';
+    btn.classList.add('rotated');
+  } else {
+    conteudo.style.display = 'none';
+    btn.classList.remove('rotated');
+  }
+}
+
+// ===== TOGGLE TÉCNICA MÁXIMA =====
+function toggleTecnicaMaxima(header) {
+  const card = header.parentElement;
+  const conteudo = card.querySelector('.tecnica-maxima-conteudo');
+  const btn = header.querySelector('.toggle-btn-tecnica-maxima');
+  
+  if (conteudo.style.display === 'none' || conteudo.style.display === '') {
+    conteudo.style.display = 'flex';
+    btn.classList.add('rotated');
+  } else {
+    conteudo.style.display = 'none';
+    btn.classList.remove('rotated');
+  }
+}
+
+// ===== MODIFICADOR DA INVOCAÇÃO =====
+function calcularModInvocacao(input) {
+    const valor = parseInt(input.value) || 0;
+    const mod = Math.floor((valor - 10) / 2);
+    const linha = input.closest('tr');
+    const modElem = linha.querySelector('.inv-mod');
+    
+    if (modElem) {
+        modElem.innerText = (mod >= 0 ? "+" : "") + mod;
+    }
+    
+    recalcularTodasPericiasInv();
+}
+
+window.addEventListener('load', () => {
+    document.querySelectorAll('.inv-val').forEach(input => {
+        calcularModInvocacao(input);
+    });
+});
+
+function addAcaoInvocacao(botao) {
+    const container = botao.closest('.card-invocacao').querySelector('.acoes-lista-container');
+    
+    const novaAcao = document.createElement('div');
+    novaAcao.className = 'item-acao-inv';
+    novaAcao.innerHTML = `
+        <div class="acao-header-inv">
+          <button type="button" class="btn-expand-inv" onclick="toggleDescricaoInv(this)">▼</button>
+          <input type="text" placeholder="Nome">
+          <div class="uso-contador">
+            <input type="number" value="0">
+            <span>/</span>
+            <input type="number" value="0">
+          </div>
+          <button type="button" class="x" onclick="this.closest('.item-acao-inv').remove()">×</button>
+        </div>
+        <div class="detalhes-acao-inv">
+          <textarea placeholder="Descrição..."></textarea>
+        </div>
+    `;
+    
+    container.appendChild(novaAcao);
+}
+
+function toggleDescricaoInv(btn) {
+    const detalhes = btn.closest('.item-acao-inv').querySelector('.detalhes-acao-inv');
+    if (detalhes.style.display === "block") {
+        detalhes.style.display = "none";
+        btn.innerText = "▼";
+    } else {
+        detalhes.style.display = "block";
+        btn.innerText = "▲";
+    }
+}
+
+function addPericiaInvocacao(botao) {
+    const lista = botao.closest('.card-invocacao').querySelector('.pericias-inv-lista');
+    const tr = document.createElement('tr');
+    
+    tr.innerHTML = `
+        <td><input type="text" placeholder="Ex: Luta" class="inv-per-nome"></td>
+        <td>
+            <select class="inv-per-attr" onchange="recalcularPericiaInv(this)">
+                <option value="for">FOR</option>
+                <option value="des">DES</option>
+                <option value="con">CON</option>
+                <option value="int">INT</option>
+                <option value="sab">SAB</option>
+                <option value="pre">PRE</option>
+            </select>
+        </td>
+        <td><input type="number" value="0" class="inv-per-outros" oninput="recalcularPericiaInv(this)"></td>
+        <td class="inv-per-total">+0</td>
+        <td class="acao"><button type="button" class="rb" data-inv="1">🎲</button><button type="button" class="x" onclick="this.closest('tr').remove()">×</button></td>
+    `;
+    
+    lista.appendChild(tr);
+    recalcularPericiaInv(tr.querySelector('select'));
+}
+
+function recalcularTodasPericiasInv() {
+    const todasAsLinhas = document.querySelectorAll('.pericias-inv-lista tr');
+    todasAsLinhas.forEach(tr => {
+        const select = tr.querySelector('.inv-per-attr');
+        if (select) recalcularPericiaInv(select);
+    });
+}
+
+function recalcularPericiaInv(elemento) {
+    const tr = elemento.closest('tr');
+    const card = elemento.closest('.card-invocacao');
+    if (!tr || !card) return;
+
+    const attrEscolhido = tr.querySelector('.inv-per-attr').value;
+    const indices = { 'for':0, 'des':1, 'con':2, 'int':3, 'sab':4, 'pre':5 };
+    const modInv = parseInt(card.querySelectorAll('.inv-mod')[indices[attrEscolhido]].innerText) || 0;
+
+    const nivel = parseInt(document.getElementById('nivel-valor').value) || 1;
+    const metadeNivel = Math.floor(nivel / 2);
+    const bonusTreinoBase = 1 + Math.ceil(nivel / 4);
+
+    const outros = parseInt(tr.querySelector('.inv-per-outros').value) || 0;
+    
+    const total = modInv + bonusTreinoBase + metadeNivel + outros;
+
+    const display = tr.querySelector('.inv-per-total');
+    if (display) {
+        display.innerText = (total >= 0 ? "+" : "") + total;
+    }
+}
+
+let contadorInvocacoes = 0;
+
+function criarNovoCardInvocacao() {
+    contadorInvocacoes++;
+    const container = document.getElementById('invocacoes-container');
+    if(!container) return;
+
+    const novoCard = document.createElement('div');
+    novoCard.className = 'card-invocacao';
+    novoCard.innerHTML = `
+        <div class="inv-header">
+            <div class="inv-titulo">
+                <input type="text" class="inv-nome-input" value="Invocação ${contadorInvocacoes}">
+                
+                <button type="button" class="x" onclick="if(confirm('Remover esta invocação?'))this.closest('.card-invocacao').remove()">×</button>
+            </div>
+            <select>
+                <option>4º Grau</option><option>3º Grau</option>
+                <option>2º Grau</option><option>1º Grau</option>
+                <option>Grau Especial</option>
+            </select>
+        </div>
+
+        <div class="inv-stats-topo">
+            <div class="stat-box"><span>PV ATUAIS</span><input type="number" value="0"></div>
+            <div class="stat-box"><span>PV MÁXIMOS</span><input type="number" value="0"></div>
+            <div class="stat-box"><span>DEFESA</span><input type="number" value="0"></div>
+            <div class="stat-box"><span>DESLOC.</span><input type="text" value="9m"></div>
+        </div>
+        <div class="sub-label-vida">ATRIBUTOS E COMBATE</div>
+
+        <table class="inv-tabela">
+            <thead><tr><th colspan="3">ATRIBUTOS</th></tr></thead>
+            <tbody>
+                <tr><td class="attr-nome">Força</td><td><input type="number" class="inv-val" value="8" oninput="calcularModInvocacao(this)"></td><td class="inv-mod">-1</td></tr>
+                <tr><td class="attr-nome">Destreza</td><td><input type="number" class="inv-val" value="8" oninput="calcularModInvocacao(this)"></td><td class="inv-mod">-1</td></tr>
+                <tr><td class="attr-nome">Constituição</td><td><input type="number" class="inv-val" value="8" oninput="calcularModInvocacao(this)"></td><td class="inv-mod">-1</td></tr>
+                <tr><td class="attr-nome">Inteligência</td><td><input type="number" class="inv-val" value="8" oninput="calcularModInvocacao(this)"></td><td class="inv-mod">-1</td></tr>
+                <tr><td class="attr-nome">Sabedoria</td><td><input type="number" class="inv-val" value="8" oninput="calcularModInvocacao(this)"></td><td class="inv-mod">-1</td></tr>
+                <tr><td class="attr-nome">Presença</td><td><input type="number" class="inv-val" value="8" oninput="calcularModInvocacao(this)"></td><td class="inv-mod">-1</td></tr>
+            </tbody>
+        </table>
+
+        <div class="inv-secao-titulo">
+            Ações e Características 
+            <button type="button" class="btn-add-inv" onclick="addAcaoInvocacao(this)">+</button>
+        </div>
+        <div class="acoes-lista-container"></div>
+
+        <div class="inv-secao-titulo">
+            Perícias Treinadas 
+            <button type="button" class="btn-add-inv" onclick="addPericiaInvocacao(this)">+</button>
+        </div>
+        <table class="inv-tabela pericias-dinamicas">
+            <thead><tr><th>Nome</th><th>Attr</th><th>Outros</th><th>Total</th><th></th></tr></thead>
+            <tbody class="pericias-inv-lista"></tbody>
+        </table>
+    `;
+
+    container.appendChild(novoCard);
+    novoCard.querySelectorAll('.inv-val').forEach(input => calcularModInvocacao(input));
+    
+    return novoCard;
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    const container = document.getElementById('invocacoes-container');
+    if(container) {
+        container.innerHTML = "";
+        for(let i=0; i<4; i++) { criarNovoCardInvocacao(); }
+    }
+});
+
+
+// =====================================================
+// ===== SISTEMA DE SALVAMENTO COMPLETO =====
+// =====================================================
+
+function coletarDadosFicha() {
+  const dados = {
+    // Informações Primárias
+    nomePersonagem: document.querySelector('.info-primaria input[placeholder="Nome do Personagem"]')?.value || '',
+    nomeJogador: document.querySelector('.info-primaria input[placeholder="Seu nome"]')?.value || '',
+    especializacao: document.querySelector('.info-primaria input[placeholder="Ex: Combate"]')?.value || '',
+    tecnica: document.querySelector('.info-primaria input[placeholder="Sua Técnica"]')?.value || '',
+    grau: document.querySelector('.info-primaria input[placeholder="4º"]')?.value || '',
+    nivel: document.getElementById('nivel-valor')?.value || 1,
+    
+    // Atributos
+    atributos: {
+      for: document.getElementById('for-valor')?.value || 10,
+      des: document.getElementById('des-valor')?.value || 10,
+      con: document.getElementById('con-valor')?.value || 10,
+      int: document.getElementById('int-valor')?.value || 10,
+      sab: document.getElementById('sab-valor')?.value || 10,
+      pre: document.getElementById('pre-valor')?.value || 10
+    },
+    
+    // Resistências (incluindo intg-res)
+    resistencias: {},
+    
+    // PV, PE e Integridade
+    pvAtual: document.getElementById('pv-atual')?.value || 0,
+    pvMax: document.getElementById('pv-max')?.value || 0,
+    peAtual: document.getElementById('pe-atual')?.value || 0,
+    peMax: document.getElementById('pe-max')?.value || 0,
+    intgAtual: document.getElementById('intg-atual')?.value || 0,
+    intgMax: document.getElementById('intg-max')?.value || 0,
+    
+    // Combate
+    defEquipo: document.getElementById('def-equipo')?.value || 0,
+    defOutros: document.getElementById('def-outros')?.value || 0,
+    atencaoOutros: document.getElementById('atencao-outros')?.value || 0,
+    iniciativaOutros: document.getElementById('iniciativa-outros')?.value || 0,
+    
+    // Deslocamento
+    deslocamento: document.getElementById('desloc-valor')?.value || '9m',
+    
+    // RD/Resistências físicas
+    rdValor: document.getElementById('rd-valor')?.value || '',
+    
+    // Teste de Morte
+    testeMorte: {
+      s1: document.getElementById('morte-s1')?.checked || false,
+      s2: document.getElementById('morte-s2')?.checked || false,
+      s3: document.getElementById('morte-s3')?.checked || false,
+      f1: document.getElementById('morte-f1')?.checked || false,
+      f2: document.getElementById('morte-f2')?.checked || false,
+      f3: document.getElementById('morte-f3')?.checked || false,
+    },
+    
+    // Perícias
+    pericias: {},
+    
+    // Ataques
+    ataques: {
+      cac: {
+        treino: document.getElementById('cac-treino')?.checked || false,
+        attr: document.getElementById('cac-attr')?.value || 'for',
+        outros: document.getElementById('cac-outros')?.value || 0
+      },
+      dist: {
+        treino: document.getElementById('dist-treino')?.checked || false,
+        attr: document.getElementById('dist-attr')?.value || 'des',
+        outros: document.getElementById('dist-outros')?.value || 0
+      },
+      amal: {
+        treino: document.getElementById('amal-treino')?.checked || false,
+        attr: document.getElementById('amal-attr')?.value || 'int',
+        outros: document.getElementById('amal-outros')?.value || 0
+      }
+    },
+    
+    // Tabela de Ataques
+    tabelaAtaques: [],
+    
+    // Textos de anotações
+    treinamentosTexto: document.getElementById('treinamentos-texto')?.value || '',
+    caracTexto: document.getElementById('carac-texto')?.value || '',
+    anotacoesTexto: document.getElementById('anotacoes-texto')?.value || '',
+    
+    // Habilidades
+    habilidades: [],
+    
+    // Aparência
+    aparencia: {},
+    imagemPersonagem: '',
+    
+    // Personalidade e afins
+    personalidade: {},
+    
+    // Inventário
+    inventario: [],
+    
+    // CD Especialização
+    cdEspec: {
+      attr: document.getElementById('cd-espec-attr')?.value || 'int',
+      treino: document.getElementById('cd-espec-treino')?.checked || false,
+      outros: document.getElementById('cd-espec-outros')?.value || 0
+    },
+    
+    // Amaldiçoado
+    cdAmal: {
+      attr: document.getElementById('cd-amal-attr')?.value || 'int',
+      outros: document.getElementById('cd-amal-outros')?.value || 0
+    },
+    tecnicaAmaldicoada: {
+      nome: document.getElementById('tecnica-nome')?.value || '',
+      descricao: document.getElementById('tecnica-descricao')?.value || ''
+    },
+    tecnicasConhecidas: document.getElementById('tecnicas-conhecidas')?.value || 0,
+    
+    // Aptidões (níveis e lista)
+    niveisAptidao: {},
+    aptidoes: [],
+    
+    // Feitiços
+    feiticos: {},
+    
+    // Expansão de Domínio
+    expansaoDominio: {},
+    
+    // Técnica Máxima
+    tecnicaMaxima: {},
+    
+    // Treinamentos (checkboxes da aba)
+    treinamentosCheckboxes: [],
+    
+    // Invocações
+    invocacoes: [],
+    
+    dataSalvamento: new Date().toISOString()
+  };
+  
+  // --- Resistências (incluindo intg-res) ---
+  ['ast', 'fort', 'refl', 'vont', 'intg-res'].forEach(res => {
+    dados.resistencias[res] = {
+      treino: document.getElementById(res + '-treino')?.checked || false,
+      mestre: document.getElementById(res + '-mestre')?.checked || false,
+      outros: document.getElementById(res + '-outros')?.value || 0
+    };
+  });
+  
+  // --- Perícias ---
+  const pericias = ['atl', 'acr', 'furt', 'prs', 'fei', 'his', 'inves', 'ofi1', 'ofi2', 'tec', 'dir', 'intu', 'med', 'ocu', 'pcp', 'scia', 'eng', 'inti', 'pce', 'pao'];
+  pericias.forEach(per => {
+    dados.pericias[per] = {
+      treino: document.getElementById(per + '-treino')?.checked || false,
+      mestre: document.getElementById(per + '-mestre')?.checked || false,
+      outros: document.getElementById(per + '-outros')?.value || 0
+    };
+  });
+  
+  // --- Tabela de Ataques ---
+  document.querySelectorAll('.tabela-ataques tbody tr').forEach(linha => {
+    const inputs = linha.querySelectorAll('input');
+    dados.tabelaAtaques.push({
+      ataque: inputs[0]?.value || '',
+      bonus: inputs[1]?.value || '',
+      dano: inputs[2]?.value || '',
+      crit: inputs[3]?.value || '',
+      tipo: inputs[4]?.value || '',
+      alcance: inputs[5]?.value || '',
+      propriedades: inputs[6]?.value || ''
+    });
+  });
+  
+  // --- Habilidades ---
+  document.querySelectorAll('.habilidade-card').forEach(card => {
+    const nome = card.querySelector('.habilidade-nome')?.value || '';
+    dados.habilidades.push({
+      nome: nome,
+      usoAtual: card.querySelectorAll('.habilidade-usos input')[0]?.value || 0,
+      usoMax: card.querySelectorAll('.habilidade-usos input')[1]?.value || 0,
+      descricao: card.querySelector('textarea')?.value || ''
+    });
+  });
+  
+  // --- Aparência ---
+  const camposAparencia = document.querySelectorAll('.aparencia-campos .campo-aparencia input');
+  dados.aparencia = {
+    nome: camposAparencia[0]?.value || '',
+    idade: camposAparencia[1]?.value || '',
+    altura: camposAparencia[2]?.value || '',
+    peso: camposAparencia[3]?.value || '',
+    genero: camposAparencia[4]?.value || '',
+    cabelos: camposAparencia[5]?.value || '',
+    olhos: camposAparencia[6]?.value || '',
+    pele: camposAparencia[7]?.value || '',
+    roupas: camposAparencia[8]?.value || '',
+    marca: camposAparencia[9]?.value || ''
+  };
+  
+  // --- Imagem do Personagem (Base64) ---
+  const imgElem = document.getElementById('imagem-personagem');
+  if (imgElem && imgElem.src && imgElem.style.display !== 'none') {
+    dados.imagemPersonagem = imgElem.src;
+  }
+  
+  // --- Personalidade e textos do Registro ---
+  const texareasRegistro = document.querySelectorAll('.personalidade-tabela-box textarea');
+  const labelsRegistro = ['tracos', 'ideais', 'ligacoes', 'complicacoes', 'dominioInato'];
+  texareasRegistro.forEach((ta, i) => {
+    dados.personalidade[labelsRegistro[i] || `campo${i}`] = ta.value || '';
+  });
+  
+  // --- Inventário ---
+  document.querySelectorAll('.tabela-inventario tbody tr').forEach(linha => {
+    dados.inventario.push({
+      nome: linha.querySelector('.item-nome')?.value || '',
+      quantidade: linha.querySelector('.item-quant')?.value || 1,
+      peso: linha.querySelector('.item-peso')?.value || '0kg',
+      preco: linha.querySelectorAll('input')[3]?.value || ''
+    });
+  });
+  
+  // --- CD Especialização já coletado acima ---
+  
+  // --- Níveis de Aptidão ---
+  document.querySelectorAll('.nivel-aptidao-item').forEach((item, index) => {
+    const labels = ['aura', 'leitura', 'barreira', 'dominio', 'reversa'];
+    dados.niveisAptidao[labels[index]] = item.querySelector('input')?.value || 0;
+  });
+  
+  // --- Aptidões ---
+  document.querySelectorAll('.aptidao-card').forEach(card => {
+    dados.aptidoes.push({
+      nome: card.querySelector('.aptidao-nome')?.value || '',
+      descricao: card.querySelector('textarea')?.value || ''
+    });
+  });
+  
+  // --- Feitiços por nível ---
+  for (let i = 0; i <= 5; i++) {
+    dados.feiticos[`nivel${i}`] = [];
+    document.querySelectorAll(`#feiticos-nivel-${i} .feitico-card`).forEach(card => {
+      const inputs = card.querySelectorAll('.feitico-campo input, .feitico-campo textarea');
+      dados.feiticos[`nivel${i}`].push({
+        nome: card.querySelector('.feitico-nome')?.value || '',
+        conjuracao: inputs[0]?.value || '',
+        alcance: inputs[1]?.value || '',
+        alvo: inputs[2]?.value || '',
+        duracao: inputs[3]?.value || '',
+        descricao: inputs[4]?.value || '',
+        acerto: card.querySelector('.f-acerto')?.value || '',
+        dano: card.querySelector('.f-dano')?.value || ''
+      });
+    });
+  }
+  
+  // --- Expansão de Domínio ---
+  const dominioInputs = document.querySelectorAll('.dominio-campo input, .dominio-campo textarea');
+  dados.expansaoDominio = {
+    nome: dominioInputs[0]?.value || '',
+    tipo: dominioInputs[1]?.value || '',
+    descricao: dominioInputs[2]?.value || ''
+  };
+  
+  // --- Técnica Máxima ---
+  const tecnicaMaxInputs = document.querySelectorAll('.tecnica-maxima-campo input, .tecnica-maxima-campo textarea');
+  dados.tecnicaMaxima = {
+    nome: tecnicaMaxInputs[0]?.value || '',
+    descricao: tecnicaMaxInputs[1]?.value || ''
+  };
+  
+  // --- Treinamentos (checkboxes da aba Treinamentos) ---
+  document.querySelectorAll('.card-treino').forEach((card, cardIdx) => {
+    const checkboxes = card.querySelectorAll('.etapa-item input[type="checkbox"]');
+    const checks = [];
+    checkboxes.forEach(cb => checks.push(cb.checked));
+    dados.treinamentosCheckboxes.push(checks);
+  });
+  
+  // --- Invocações ---
+  document.querySelectorAll('.card-invocacao').forEach(card => {
+    const inv = {
+      nome: card.querySelector('.inv-nome-input')?.value || '',
+      grau: card.querySelector('.inv-header select')?.value || '4º Grau',
+      pvAtual: card.querySelectorAll('.stat-box input')[0]?.value || 0,
+      pvMax: card.querySelectorAll('.stat-box input')[1]?.value || 0,
+      defesa: card.querySelectorAll('.stat-box input')[2]?.value || 0,
+      desloc: card.querySelectorAll('.stat-box input')[3]?.value || '9m',
+      atributos: [],
+      acoes: [],
+      pericias: []
+    };
+    
+    // Atributos da invocação
+    card.querySelectorAll('.inv-val').forEach(input => {
+      inv.atributos.push(input.value);
+    });
+    
+    // Ações da invocação
+    card.querySelectorAll('.item-acao-inv').forEach(acao => {
+      inv.acoes.push({
+        nome: acao.querySelector('.acao-header-inv input[type="text"]')?.value || '',
+        usoAtual: acao.querySelectorAll('.uso-contador input')[0]?.value || 0,
+        usoMax: acao.querySelectorAll('.uso-contador input')[1]?.value || 0,
+        descricao: acao.querySelector('.detalhes-acao-inv textarea')?.value || ''
+      });
+    });
+    
+    // Perícias da invocação
+    card.querySelectorAll('.pericias-inv-lista tr').forEach(tr => {
+      inv.pericias.push({
+        nome: tr.querySelector('.inv-per-nome')?.value || '',
+        attr: tr.querySelector('.inv-per-attr')?.value || 'for',
+        outros: tr.querySelector('.inv-per-outros')?.value || 0
+      });
+    });
+    
+    dados.invocacoes.push(inv);
+  });
+  
+  return dados;
+}
+
+// ===== PREENCHER FICHA COM DADOS =====
+function preencherFicha(dados) {
+  if (!dados) return;
+  
+  // --- Informações Primárias ---
+  const setVal = (sel, val) => { const el = document.querySelector(sel); if (el && val !== undefined) el.value = val; };
+  const setId = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined) el.value = val; };
+  const setCheck = (id, val) => { const el = document.getElementById(id); if (el) el.checked = !!val; };
+
+  setVal('.info-primaria input[placeholder="Nome do Personagem"]', dados.nomePersonagem);
+  setVal('.info-primaria input[placeholder="Seu nome"]', dados.nomeJogador);
+  setVal('.info-primaria input[placeholder="Ex: Combate"]', dados.especializacao);
+  setVal('.info-primaria input[placeholder="Sua Técnica"]', dados.tecnica);
+  setVal('.info-primaria input[placeholder="4º"]', dados.grau);
+  setId('nivel-valor', dados.nivel);
+  
+  // --- Atributos ---
+  if (dados.atributos) {
+    Object.keys(dados.atributos).forEach(attr => {
+      setId(attr + '-valor', dados.atributos[attr]);
+    });
+  }
+  
+  // --- PV, PE e Integridade ---
+  setId('pv-atual', dados.pvAtual);
+  setId('pv-max', dados.pvMax);
+  setId('pe-atual', dados.peAtual);
+  setId('pe-max', dados.peMax);
+  setId('intg-atual', dados.intgAtual);
+  setId('intg-max', dados.intgMax);
+  
+  // --- Combate ---
+  setId('def-equipo', dados.defEquipo);
+  setId('def-outros', dados.defOutros);
+  setId('atencao-outros', dados.atencaoOutros);
+  setId('iniciativa-outros', dados.iniciativaOutros);
+  
+  // --- Deslocamento ---
+  if (dados.deslocamento) {
+    setId('desloc-valor', dados.deslocamento);
+    formatarDeslocamento();
+  }
+  
+  // --- RD ---
+  setId('rd-valor', dados.rdValor);
+  
+  // --- Teste de Morte ---
+  if (dados.testeMorte) {
+    ['s1','s2','s3','f1','f2','f3'].forEach(k => setCheck('morte-' + k, dados.testeMorte[k]));
+  }
+  
+  // --- Resistências ---
+  if (dados.resistencias) {
+    ['ast', 'fort', 'refl', 'vont', 'intg-res'].forEach(res => {
+      if (dados.resistencias[res]) {
+        setCheck(res + '-treino', dados.resistencias[res].treino);
+        setCheck(res + '-mestre', dados.resistencias[res].mestre);
+        setId(res + '-outros', dados.resistencias[res].outros);
+      }
+    });
+  }
+  
+  // --- Perícias ---
+  if (dados.pericias) {
+    Object.keys(dados.pericias).forEach(per => {
+      const p = dados.pericias[per];
+      setCheck(per + '-treino', p.treino);
+      setCheck(per + '-mestre', p.mestre);
+      setId(per + '-outros', p.outros);
+    });
+  }
+  
+  // --- Ataques ---
+  if (dados.ataques) {
+    ['cac', 'dist', 'amal'].forEach(tipo => {
+      if (dados.ataques[tipo]) {
+        setCheck(tipo + '-treino', dados.ataques[tipo].treino);
+        setId(tipo + '-outros', dados.ataques[tipo].outros);
+        const sel = document.getElementById(tipo + '-attr');
+        if (sel) sel.value = dados.ataques[tipo].attr;
+      }
+    });
+  }
+  
+  // --- Tabela de Ataques ---
+  if (dados.tabelaAtaques) {
+    const linhas = document.querySelectorAll('.tabela-ataques tbody tr');
+    dados.tabelaAtaques.forEach((ataque, index) => {
+      if (linhas[index]) {
+        const inputs = linhas[index].querySelectorAll('input');
+        ['ataque','bonus','dano','crit','tipo','alcance','propriedades'].forEach((k, i) => {
+          if (inputs[i]) inputs[i].value = ataque[k] || '';
+        });
+      }
+    });
+  }
+  
+  // --- Textos Anotações ---
+  setId('treinamentos-texto', dados.treinamentosTexto);
+  setId('carac-texto', dados.caracTexto);
+  setId('anotacoes-texto', dados.anotacoesTexto);
+  
+  // --- Habilidades ---
+  if (dados.habilidades) {
+    const listaHabilidades = document.getElementById('lista-habilidades');
+    listaHabilidades.querySelectorAll('.habilidade-card').forEach(card => card.remove());
+    
+    dados.habilidades.forEach(hab => {
+      adicionarHabilidade();
+      const cards = listaHabilidades.querySelectorAll('.habilidade-card');
+      const ultimoCard = cards[cards.length - 1];
+      ultimoCard.querySelector('.habilidade-nome').value = hab.nome || '';
+      const usosInputs = ultimoCard.querySelectorAll('.habilidade-usos input');
+      if (usosInputs[0]) usosInputs[0].value = hab.usoAtual || 0;
+      if (usosInputs[1]) usosInputs[1].value = hab.usoMax || 0;
+      const ta = ultimoCard.querySelector('textarea');
+      if (ta) ta.value = hab.descricao || '';
+    });
+  }
+  
+  // --- Aparência ---
+  if (dados.aparencia) {
+    const campos = document.querySelectorAll('.aparencia-campos .campo-aparencia input');
+    const vals = [
+      dados.aparencia.nome, dados.aparencia.idade, dados.aparencia.altura,
+      dados.aparencia.peso, dados.aparencia.genero, dados.aparencia.cabelos,
+      dados.aparencia.olhos, dados.aparencia.pele, dados.aparencia.roupas,
+      dados.aparencia.marca
+    ];
+    campos.forEach((campo, i) => { if (vals[i] !== undefined) campo.value = vals[i]; });
+  }
+  
+  // --- Imagem do Personagem ---
+  if (dados.imagemPersonagem) {
+    const img = document.getElementById('imagem-personagem');
+    const placeholder = document.getElementById('placeholder-texto');
+    const btnRemover = document.getElementById('btn-remover-imagem');
+    if (img) {
+      img.src = dados.imagemPersonagem;
+      img.style.display = 'block';
+      if (placeholder) placeholder.style.display = 'none';
+      if (btnRemover) btnRemover.style.display = 'inline-block';
+    }
+  }
+  
+  // --- Personalidade e textos do Registro ---
+  if (dados.personalidade) {
+    const texareas = document.querySelectorAll('.personalidade-tabela-box textarea');
+    const labelsRegistro = ['tracos', 'ideais', 'ligacoes', 'complicacoes', 'dominioInato'];
+    texareas.forEach((ta, i) => {
+      const key = labelsRegistro[i] || `campo${i}`;
+      if (dados.personalidade[key] !== undefined) ta.value = dados.personalidade[key];
+    });
+  }
+  
+  // --- Inventário ---
+  if (dados.inventario) {
+    const linhas = document.querySelectorAll('.tabela-inventario tbody tr');
+    dados.inventario.forEach((item, index) => {
+      if (linhas[index]) {
+        const inputs = linhas[index].querySelectorAll('input');
+        if (inputs[0]) inputs[0].value = item.nome || '';
+        if (inputs[1]) inputs[1].value = item.quantidade || 1;
+        if (inputs[2]) inputs[2].value = item.peso || '0kg';
+        if (inputs[3]) inputs[3].value = item.preco || '';
+      }
+    });
+    calcularEspacosOcupados();
+  }
+  
+  // --- CD Especialização ---
+  if (dados.cdEspec) {
+    const sel = document.getElementById('cd-espec-attr');
+    if (sel) sel.value = dados.cdEspec.attr;
+    setCheck('cd-espec-treino', dados.cdEspec.treino);
+    setId('cd-espec-outros', dados.cdEspec.outros);
+  }
+  
+  // --- Amaldiçoado ---
+  if (dados.cdAmal) {
+    const sel = document.getElementById('cd-amal-attr');
+    if (sel) sel.value = dados.cdAmal.attr;
+    setId('cd-amal-outros', dados.cdAmal.outros);
+  }
+  if (dados.tecnicaAmaldicoada) {
+    setId('tecnica-nome', dados.tecnicaAmaldicoada.nome);
+    setId('tecnica-descricao', dados.tecnicaAmaldicoada.descricao);
+  }
+  setId('tecnicas-conhecidas', dados.tecnicasConhecidas);
+  
+  // --- Níveis de Aptidão ---
+  if (dados.niveisAptidao) {
+    const items = document.querySelectorAll('.nivel-aptidao-item');
+    const labels = ['aura', 'leitura', 'barreira', 'dominio', 'reversa'];
+    labels.forEach((label, index) => {
+      if (items[index] && dados.niveisAptidao[label] !== undefined) {
+        items[index].querySelector('input').value = dados.niveisAptidao[label];
+      }
+    });
+  }
+  
+  // --- Aptidões ---
+  if (dados.aptidoes) {
+    const listaAptidoes = document.getElementById('lista-aptidoes-amaldicoadas');
+    listaAptidoes.querySelectorAll('.aptidao-card').forEach(card => card.remove());
+    
+    dados.aptidoes.forEach(apt => {
+      adicionarAptidaoAmaldicoada();
+      const cards = listaAptidoes.querySelectorAll('.aptidao-card');
+      const ultimoCard = cards[cards.length - 1];
+      const nomeInput = ultimoCard.querySelector('.aptidao-nome');
+      if (nomeInput) nomeInput.value = apt.nome || '';
+      const ta = ultimoCard.querySelector('textarea');
+      if (ta) ta.value = apt.descricao || '';
+    });
+  }
+  
+  // --- Feitiços ---
+  if (dados.feiticos) {
+    for (let i = 0; i <= 5; i++) {
+      const nivel = `nivel${i}`;
+      if (dados.feiticos[nivel]) {
+        const listaId = `feiticos-nivel-${i}`;
+        const lista = document.getElementById(listaId);
+        if (!lista) continue;
+        lista.querySelectorAll('.feitico-card').forEach(card => card.remove());
+        
+        dados.feiticos[nivel].forEach(feit => {
+          adicionarFeitico(listaId);
+          const cards = lista.querySelectorAll('.feitico-card');
+          const ultimoCard = cards[cards.length - 1];
+          const nomeInput = ultimoCard.querySelector('.feitico-nome');
+          if (nomeInput) nomeInput.value = feit.nome || '';
+          const inputs = ultimoCard.querySelectorAll('.feitico-campo input, .feitico-campo textarea');
+          if (inputs[0]) inputs[0].value = feit.conjuracao || '';
+          if (inputs[1]) inputs[1].value = feit.alcance || '';
+          if (inputs[2]) inputs[2].value = feit.alvo || '';
+          if (inputs[3]) inputs[3].value = feit.duracao || '';
+          if (inputs[4]) inputs[4].value = feit.descricao || '';
+          ultimoCard.querySelector('.f-acerto').value = feit.acerto || '';
+          ultimoCard.querySelector('.f-dano').value = feit.dano || '';
+        });
+      }
+    }
+  }
+  
+  // --- Expansão de Domínio ---
+  if (dados.expansaoDominio) {
+    const inputs = document.querySelectorAll('.dominio-campo input, .dominio-campo textarea');
+    if (inputs[0]) inputs[0].value = dados.expansaoDominio.nome || '';
+    if (inputs[1]) inputs[1].value = dados.expansaoDominio.tipo || '';
+    if (inputs[2]) inputs[2].value = dados.expansaoDominio.descricao || '';
+  }
+  
+  // --- Técnica Máxima ---
+  if (dados.tecnicaMaxima) {
+    const inputs = document.querySelectorAll('.tecnica-maxima-campo input, .tecnica-maxima-campo textarea');
+    if (inputs[0]) inputs[0].value = dados.tecnicaMaxima.nome || '';
+    if (inputs[1]) inputs[1].value = dados.tecnicaMaxima.descricao || '';
+  }
+  
+  // --- Treinamentos (checkboxes) ---
+  if (dados.treinamentosCheckboxes) {
+    const cards = document.querySelectorAll('.card-treino');
+    dados.treinamentosCheckboxes.forEach((checks, cardIdx) => {
+      if (cards[cardIdx]) {
+        const checkboxes = cards[cardIdx].querySelectorAll('.etapa-item input[type="checkbox"]');
+        checks.forEach((val, cbIdx) => {
+          if (checkboxes[cbIdx]) checkboxes[cbIdx].checked = !!val;
+        });
+      }
+    });
+  }
+  
+  // --- Invocações ---
+  if (dados.invocacoes && dados.invocacoes.length > 0) {
+    const container = document.getElementById('invocacoes-container');
+    if (container) {
+      container.innerHTML = '';
+      contadorInvocacoes = 0;
+      
+      dados.invocacoes.forEach(inv => {
+        const novoCard = criarNovoCardInvocacao();
+        if (!novoCard) return;
+        
+        // Nome e Grau
+        const nomeInput = novoCard.querySelector('.inv-nome-input');
+        if (nomeInput) nomeInput.value = inv.nome || '';
+        
+        const grauSelect = novoCard.querySelector('.inv-header select');
+        if (grauSelect) grauSelect.value = inv.grau || '4º Grau';
+        
+        // Stats
+        const statInputs = novoCard.querySelectorAll('.stat-box input');
+        if (statInputs[0]) statInputs[0].value = inv.pvAtual || 0;
+        if (statInputs[1]) statInputs[1].value = inv.pvMax || 0;
+        if (statInputs[2]) statInputs[2].value = inv.defesa || 0;
+        if (statInputs[3]) statInputs[3].value = inv.desloc || '9m';
+        
+        // Atributos
+        if (inv.atributos) {
+          const vals = novoCard.querySelectorAll('.inv-val');
+          inv.atributos.forEach((val, i) => {
+            if (vals[i]) {
+              vals[i].value = val;
+              calcularModInvocacao(vals[i]);
+            }
+          });
+        }
+        
+        // Ações
+        if (inv.acoes) {
+          inv.acoes.forEach(acao => {
+            addAcaoInvocacao(novoCard.querySelector('.btn-add-inv'));
+            const acoes = novoCard.querySelectorAll('.item-acao-inv');
+            const ultimaAcao = acoes[acoes.length - 1];
+            const nomeAcao = ultimaAcao.querySelector('.acao-header-inv input[type="text"]');
+            if (nomeAcao) nomeAcao.value = acao.nome || '';
+            const contadores = ultimaAcao.querySelectorAll('.uso-contador input');
+            if (contadores[0]) contadores[0].value = acao.usoAtual || 0;
+            if (contadores[1]) contadores[1].value = acao.usoMax || 0;
+            const descTA = ultimaAcao.querySelector('.detalhes-acao-inv textarea');
+            if (descTA) descTA.value = acao.descricao || '';
+          });
+        }
+        
+        // Perícias da invocação
+        if (inv.pericias) {
+          inv.pericias.forEach(per => {
+            addPericiaInvocacao(novoCard.querySelector('.btn-add-inv:last-of-type') || novoCard.querySelectorAll('.btn-add-inv')[1]);
+            const trs = novoCard.querySelectorAll('.pericias-inv-lista tr');
+            const ultimoTr = trs[trs.length - 1];
+            const nomePerInput = ultimoTr.querySelector('.inv-per-nome');
+            if (nomePerInput) nomePerInput.value = per.nome || '';
+            const attrSel = ultimoTr.querySelector('.inv-per-attr');
+            if (attrSel) attrSel.value = per.attr || 'for';
+            const outrosInput = ultimoTr.querySelector('.inv-per-outros');
+            if (outrosInput) outrosInput.value = per.outros || 0;
+            recalcularPericiaInv(attrSel || outrosInput);
+          });
+        }
+      });
+    }
+  }
+  
+  // --- Recalcular tudo ---
+  atualizarTudo();
+}
+
+// ===== SALVAR NO NAVEGADOR =====
+const CHAVE = 'ficha_fm25_v1_' + (new URLSearchParams(location.search).get('character') || 'default');
+function salvarFicha(silencioso) {
+  if (!pronto) return;
+  try {
+    const dadosNexus = coletarDadosFicha();
+    localStorage.setItem(CHAVE, JSON.stringify(dadosNexus));
+    if (window.parent !== window) window.parent.postMessage({type:'nexus-sheet-save',key:CHAVE,data:dadosNexus}, '*');
+    if (!silencioso) mostrarStatus('✅ Ficha salva!');
+  } catch (e) {
+    mostrarStatus('⚠️ Não coube no navegador. Exporte o .json ou use uma imagem menor.');
+  }
+}
+
+// ===== EXPORTAR COMO JSON =====
+function exportarFicha() {
+  const dados = coletarDadosFicha();
+  const nomePersonagem = dados.nomePersonagem || 'personagem';
+  const nomeArquivo = `ficha_${nomePersonagem.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.json`;
+  
+  const blob = new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = nomeArquivo;
+  link.click();
+  URL.revokeObjectURL(url);
+  
+  mostrarStatus('📥 Ficha exportada!');
+}
+
+// ===== IMPORTAR DE JSON =====
+function importarFicha(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const dados = JSON.parse(e.target.result);
+      if (!dados || typeof dados !== 'object' || !dados.atributos) throw new Error('formato');
+      carregando = true;
+      preencherFicha(dados);
+      carregando = false;
+      mostrarStatus('📤 Ficha importada!');
+      salvarFicha(true);
+    } catch (error) {
+      carregando = false;
+      mostrarStatus('❌ Erro ao importar ficha');
+      console.error('Erro:', error);
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+// ===== RESETAR FICHA =====
+function resetarFicha() {
+  if (confirm('Apagar a ficha atual e começar uma nova? Exporte um backup antes, se quiser guardar esta.')) {
+    pronto = false;
+    try { localStorage.removeItem(CHAVE); } catch (e) {}
+    location.reload();
+  }
+}
+
+// ===== STATUS =====
+function mostrarStatus(mensagem) {
+  const status = document.getElementById('status-salvamento');
+  if (status) {
+    status.textContent = mensagem;
+    setTimeout(() => { status.textContent = ''; }, 3000);
+  }
+}
+
+
+
+// ===== ROLAGENS =====
+const $ = s => document.querySelector(s);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd = n => 1 + Math.floor(Math.random() * n);
+/* --- Rolador de dados livre --- */
+const FREE_DICE=[4,6,8,10,12,20,100];
+let freePool={};
+function freePoolStr(){return Object.entries(freePool).map(([s,n])=>[Number(s),n]).filter(([,n])=>n>0).sort((a,b)=>a[0]-b[0]).map(([s,n])=>`${n}d${s}`).join(" + ");}
+function poolAdd(s,delta){
+ const n=Math.max(0,Math.min(50,(freePool[s]||0)+delta));
+ if(n===0&&!FREE_DICE.includes(s))delete freePool[s];else freePool[s]=n;
+ renderPool();
+}
+function renderPool(){
+ const sides=[...new Set([...FREE_DICE,...Object.keys(freePool).map(Number)])].sort((a,b)=>a-b);
+ $("#freeDice").innerHTML=sides.map(s=>{const n=freePool[s]||0;return `<div class="die-chip${n?" on":""}"><button type="button" aria-label="Remover um d${s}" onclick="poolAdd(${s},-1)">−</button><div class="dc-lab"><b>d${s}</b><span>× ${n}</span></div><button type="button" aria-label="Adicionar um d${s}" onclick="poolAdd(${s},1)">+</button></div>`;}).join("");
+ const ps=freePoolStr(),ml={sum:"Soma",max:"Maior",min:"Menor"}[$("#freeMode").value],sym={"+":"+","-":"−","*":"×"}[$("#freeOp").value],raw=$("#freeMod").value.trim();
+ $("#freeFormula").textContent=ps?`${ml} dos dados (${ps})${raw!==""?` ${sym} ${raw}`:""}`:"Nenhum dado selecionado. Use + para acrescentar dados.";
+}
+function freeAddCustom(){
+ const inp=$("#freeCustom"),s=Math.floor(Number(inp.value));
+ if(!s||s<2||s>1000){toast("!","Use entre 2 e 1000 lados");return;}
+ poolAdd(s,1);inp.value="";
+}
+function freePreset(p){
+ if(p==="d20"){freePool={20:1};$("#freeMode").value="sum";}
+ else if(p==="adv"){freePool={20:2};$("#freeMode").value="max";}
+ else if(p==="dis"){freePool={20:2};$("#freeMode").value="min";}
+ renderPool();
+}
+function freeClear(){freePool={};renderPool();$("#freeResult").textContent="Aguardando rolagem…";$("#freeBreak").innerHTML="";}
+function freeClearHistory(){$("#freeHistory").innerHTML='<span class="hint">Nenhuma rolagem ainda.</span>';}
+function freeRoll(){
+ const entries=Object.entries(freePool).map(([s,n])=>[Number(s),n]).filter(([,n])=>n>0).sort((a,b)=>a[0]-b[0]);
+ if(!entries.length){$("#freeResult").textContent="Escolha ao menos um dado.";$("#freeBreak").innerHTML="";toast("!","Escolha ao menos um dado");return;}
+ const dice=[];entries.forEach(([s,n])=>{for(let i=0;i<n;i++)dice.push({s,v:rnd(s)});});
+ const mode=$("#freeMode").value;let base,pick=-1;
+ if(mode==="sum")base=dice.reduce((a,d)=>a+d.v,0);
+ else{let bi=0;dice.forEach((d,i)=>{if(mode==="max"?d.v>dice[bi].v:d.v<dice[bi].v)bi=i;});pick=bi;base=dice[bi].v;}
+ const op=$("#freeOp").value,raw=$("#freeMod").value.trim(),hasMod=raw!=="",mod=Number(raw)||0;
+ let total=base;
+ if(hasMod){total=op==="+"?base+mod:op==="-"?base-mod:base*mod;if(!Number.isInteger(total))total=Math.floor(total);}
+ const sym={"+":"+","-":"−","*":"×"}[op],ml={sum:"Soma",max:"Maior",min:"Menor"}[mode],ps=freePoolStr();
+ const label=`${ml} (${ps})${hasMod?` ${sym} ${mod}`:""}`;
+ $("#freeResult").textContent=String(total);
+ $("#freeBreak").innerHTML=dice.map((d,i)=>{const cls=mode==="sum"?"":(i===pick?" pick":" drop");const ex=d.v===d.s&&d.s>2?" top":d.v===1?" low":"";return `<span class="fd${cls}${mode==="sum"?ex:""}">${d.v}<small>d${d.s}</small></span>`;}).join("");
+ toast(total,label,1);
+ const hist=$("#freeHistory"),empty=hist.querySelector(".hint");if(empty)hist.innerHTML="";
+ const e=document.createElement("div");e.className="roll-entry";
+ const t=new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+ e.innerHTML=`<b>${total}</b> — ${esc(label)}<br><span style="color:var(--muted)">dados: ${dice.map((d,i)=>i===pick?`<u>${d.v}</u>`:d.v).join(", ")}${mode==="sum"?` = ${base}`:` → ${base}`} • ${t}</span>`;
+ hist.prepend(e);while(hist.children.length>40)hist.lastChild.remove();
+}
+function initFree(){
+ ["freeMode","freeOp","freeMod"].forEach(id=>{const el=$("#"+id);el.addEventListener("input",renderPool);el.addEventListener("change",renderPool);});
+ $("#freeMod").addEventListener("keydown",e=>{if(e.key==="Enter")freeRoll();});
+ $("#freeCustom").addEventListener("keydown",e=>{if(e.key==="Enter")freeAddCustom();});
+ renderPool();
+}
+
+function toast(n,t,nolog){const e=$("#toast");e.innerHTML=`<b>${esc(n)}</b><span>${esc(t)}</span>`;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",4500);if(!nolog&&n!=="!"){const h=$("#freeHistory"),em=h.querySelector(".hint");if(em)h.innerHTML="";const d=document.createElement("div");d.className="roll-entry";d.innerHTML=`<b>${esc(n)}</b> — ${esc(t)}<br><span style="color:var(--muted)">${new Date().toLocaleTimeString("pt-BR")}</span>`;h.prepend(d);while(h.children.length>60)h.lastChild.remove()}}
+function dice(x){const st=String(x).replace(/\s/g,"");if(!/^[+-]?(\d*d\d+|\d+)([+-](\d*d\d+|\d+))*$/i.test(st))return null;let t=0,ps=[],f=null;for(const tk of st.match(/[+-]?(\d*d\d+|\d+)/gi)){const g=tk[0]==="-"?-1:1,b=tk.replace(/^[+-]/,""),m=b.match(/^(\d*)d(\d+)$/i),sg=g<0?"−":ps.length?"+":"";if(m){const q=+m[1]||1,s=+m[2];if(q>100||s<2||s>1000)return null;const r=Array.from({length:q},()=>rnd(s));t+=g*r.reduce((a,c)=>a+c,0);ps.push(`${sg}${q}d${s} [${r.join(", ")}]`);if(!f&&g>0)f={q,s,r}}else{t+=g*+b;ps.push(`${sg}${b}`)}}return{t,s:ps.join(" "),f}}
+function quick(){const x=$("#qexp").value,q=dice(x);if(!q){$("#qres").textContent="Expressão inválida. Use algo como 3d10+2 (até 100 dados, 2 a 1000 lados).";toast("!","Expressão inválida");return}$("#qres").textContent=`${x}: ${q.t} (${q.s})`;toast(q.t,`${x}: ${q.s}`)}
+
+const natural = q => q.f && q.f.q === 1 && q.f.s === 20 ? (q.f.r[0] === 20 ? ' • 20 NATURAL' : q.f.r[0] === 1 ? ' • 1 NATURAL' : '') : '';
+function rolarD20(mod, nome) {
+  const d = rnd(20);
+  toast(d + mod, `${nome}: d20 (${d}) ${mod < 0 ? '−' : '+'} ${Math.abs(mod)}${d === 20 ? ' • 20 NATURAL' : d === 1 ? ' • 1 NATURAL' : ''}`);
+}
+// acerto e dano juntos; "+5" vira 1d20+5
+function rolarAtaque(nome, acerto, dano, semAcerto) {
+  let ax = acerto.trim();
+  if (/^[+-]?\d+$/.test(ax)) ax = '1d20' + (/^[+-]/.test(ax) ? '' : '+') + ax;
+  const h = ax ? dice(ax) : (semAcerto ? null : dice('1d20'));
+  const dm = dano.trim() ? dice(dano) : null;
+  if ((ax && !h) || (dano.trim() && !dm) || (!h && !dm)) return toast('!', 'Confira acerto e dano (ex.: +5 e 3d8+2)');
+  const total = [h, dm].filter(Boolean).map(q => q.t).join(' ▸ ');
+  toast(total, `${nome}: ${h ? 'acerto ' + h.s + natural(h) : ''}${h && dm ? ' | ' : ''}${dm ? 'dano ' + dm.s : ''}`);
+}
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('button');
+  if (!b) return;
+  if (b.dataset.roll) rolarD20(parseInt(document.getElementById(b.dataset.roll).innerText) || 0, b.dataset.label);
+  else if (b.dataset.atq) {
+    const i = b.closest('tr').querySelectorAll('input');
+    rolarAtaque(i[0].value || 'Ataque', i[1].value, i[2].value);
+  } else if (b.dataset.inv) {
+    const tr = b.closest('tr');
+    rolarD20(parseInt(tr.querySelector('.inv-per-total').innerText) || 0,
+      `${b.closest('.card-invocacao').querySelector('.inv-nome-input').value} — ${tr.querySelector('.inv-per-nome').value || 'Perícia'}`);
+  } else if (b.dataset.feit) {
+    const card = b.closest('.feitico-card');
+    const nome = card.querySelector('.feitico-nome').value || 'Feitiço';
+    if (b.dataset.feit === 'rolar') {
+      rolarAtaque(nome, card.querySelector('.f-acerto').value, card.querySelector('.f-dano').value, true);
+    } else {
+      // custo lido do cabeçalho do nível
+      const custo = parseInt(b.closest('.nivel-feitico-grupo').querySelector('.nivel-feitico-custo').innerText.replace(/\D/g, '')) || 0;
+      const campo = document.getElementById('pe-atual'), pe = parseInt(campo.value) || 0;
+      if (custo > pe) return toast('!', 'Pontos de energia insuficientes');
+      campo.value = pe - custo;
+      toast(custo ? '−' + custo : '✓', `${nome} conjurado • PE: ${pe - custo}`);
+      salvarFicha(true);
+    }
+  }
+});
+
+// ===== SALVAMENTO AUTOMÁTICO =====
+let timerSalvar;
+const agendarSalvar = () => { clearTimeout(timerSalvar); timerSalvar = setTimeout(() => salvarFicha(true), 400); };
+['input', 'change', 'click'].forEach(t => document.addEventListener(t, agendarSalvar));
+window.addEventListener('pagehide', () => salvarFicha(true));
+window.addEventListener('load', () => {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(CHAVE)); } catch (e) {}
+  if (d) { carregando = true; preencherFicha(d); carregando = false; }
+  pronto = true;
+  salvarFicha(true);
+  initFree();
+  $('#qexp').addEventListener('keydown', e => { if (e.key === 'Enter') quick(); });
+});
+// a foto carrega depois, por leitura de arquivo
+new MutationObserver(agendarSalvar).observe(document.getElementById('imagem-personagem'), { attributes: true });
+
+
+// Recebe o tema selecionado no hub RPG Nexus.
+window.addEventListener('message',function(event){
+  if(event.data && event.data.type==='nexus-theme'){
+    document.body.classList.toggle('nexus-light',event.data.theme==='light');
+  }
+});
+</script>
+<script>
+/* RPG Nexus — ponte entre a ficha e o hub */
+(function(){
+  if (window.parent === window) return;
+  const original = window.toast;
+  window.toast = function(n, t, nolog){
+    original(n, t, nolog);
+    if (n !== "!") window.parent.postMessage({type:"nexus-roll", total:String(n), label:String(t)}, "*");
+  };
+  const MAP = {pvAtual:"#pv-atual", peAtual:"#pe-atual"};
+  window.addEventListener("message", function(e){
+    if (e.source !== window.parent || !e.data || e.data.type !== "nexus-patch") return;
+    for (const [campo, valor] of Object.entries(e.data.fields || {})) {
+      const el = document.querySelector(MAP[campo] || "#__nada");
+      if (el && el.value !== String(valor)) { el.value = valor; el.dispatchEvent(new Event("input", {bubbles:true})); }
+    }
+  });
+  if (new URLSearchParams(location.search).get("ro") === "1") {
+    const travar = () => document.querySelectorAll("main input, main select, main textarea, main button:not(.tab), header button, header input")
+      .forEach(el => { el.disabled = true; });
+    window.addEventListener("load", travar);
+    new MutationObserver(travar).observe(document.body, {childList:true, subtree:true});
+  }
+})();
+</script>
+</body></html>
